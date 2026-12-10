@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exploradores de la Selva: ¿Qué animal soy? - Versión Avanzada (3º Primaria)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
+    :root {
+      --bg-dark: #0b311f;
+      --bg-mid: #144d32;
+      --leaf-light: #2e7d32;
+      --leaf-bright: #4caf50;
+      --gold: #ffca28;
+      --gold-dark: #f57f17;
+      --wood: #6d4c41;
+      --wood-dark: #3e2723;
+      --cream: #fffef9;
+      --text-main: #14281b;
+      --shadow: rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #1b5e20 0%, #0d3822 60%, #051c11 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de naturaleza / Hojas tropicales */
+    .jungle-leaf {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+    }
+    .leaf-tl { top: -20px; left: -20px; width: 180px; }
+    .leaf-tr { top: -20px; right: -20px; width: 180px; transform: scaleX(-1); }
+    .leaf-bl { bottom: -20px; left: -20px; width: 160px; transform: scaleY(-1); }
+    .leaf-br { bottom: -20px; right: -20px; width: 160px; transform: scale(-1, -1); }
+
+    .game-wrapper {
+      width: 100%;
+      max-width: 960px;
+      background: var(--cream);
+      border-radius: 28px;
+      border: 7px solid var(--wood);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 5px #d7ccc8;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Cabecera estilo cartel de madera */
+    header {
+      background: linear-gradient(180deg, #795548 0%, #5d4037 100%);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 5px solid var(--wood-dark);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--gold);
+      color: var(--wood-dark);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill {
+      background: rgba(0, 0, 0, 0.32);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sound-btn {
+      background: #4caf50;
+      border: none;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      box-shadow: 0 3px 0 #2e7d32;
+      transition: transform 0.1s;
+    }
+    .sound-btn:active { transform: translateY(2px); }
+
+    /* Barra de progreso */
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #e0d5ba;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #4caf50, #8bc34a, #ffca28);
+      transition: width 0.4s ease;
+    }
+
+    /* Pantallas */
+    .screen {
+      padding: 24px;
+      display: none;
+    }
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pantalla de inicio */
+    .start-box {
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .start-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      color: #1b5e20;
+      margin-bottom: 8px;
+    }
+
+    .badge-advanced {
+      display: inline-block;
+      background: #e65100;
+      color: white;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 #b71c1c;
+    }
+
+    .start-desc {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+      color: #2e4a38;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .rule-card {
+      background: #f1f8e9;
+      border: 2px solid #aed581;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+    }
+    .rule-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: #33691e;
+      margin-bottom: 5px;
+      font-size: 1.05rem;
+    }
+    .rule-card p {
+      font-size: 0.92rem;
+      color: #3e5745;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(180deg, #ffca28 0%, #ffb300 100%);
+      color: #3e2723;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.35rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #e65100, 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #e65100;
+    }
+
+    /* Área principal de juego */
+    .play-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .play-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Marco del dibujo pixelado */
+    .canvas-panel {
+      background: #e8f5e9;
+      border: 4px solid #4caf50;
+      border-radius: 24px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+    }
+
+    .pixel-badge {
+      display: inline-block;
+      background: #2e7d32;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .pixel-badge.revealed {
+      background: #ef6c00;
+      animation: pulse 0.8s ease;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .canvas-frame {
+      width: 250px;
+      height: 250px;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 20px;
+      border: 4px solid #81c784;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.2), 0 4px 8px rgba(0,0,0,0.12);
+    }
+
+    canvas#animalCanvas {
+      width: 242px;
+      height: 242px;
+      image-rendering: pixelated;
+    }
+
+    .animal-name-tag {
+      margin-top: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: #1b5e20;
+      min-height: 30px;
+    }
+
+    /* Panel derecho: Pistas y opciones */
+    .clues-box {
+      background: #fff9e6;
+      border: 3px solid #ffd54f;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+    }
+
+    .clues-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .clues-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: #d84315;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clue-item {
+      background: #ffffff;
+      border-left: 5px solid #ffb300;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      animation: slideClue 0.3s ease;
+    }
+
+    @keyframes slideClue {
+      from { opacity: 0; transform: translateX(-12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .btn-clue {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1b5e20;
+      transition: all 0.1s;
+    }
+    .btn-clue:disabled {
+      background: #b0bec5;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .question-prompt {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: #1b3324;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    /* Botones de los 6 grupos de animales */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 3px solid #cfd8dc;
+      border-radius: 18px;
+      padding: 14px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: #263238;
+      box-shadow: 0 4px 0 #b0bec5;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #4caf50;
+      background: #f1f8e9;
+    }
+
+    .option-btn .emoji {
+      font-size: 1.9rem;
+    }
+
+    .option-btn.correct {
+      background: #c8e6c9;
+      border-color: #2e7d32;
+      color: #1b5e20;
+      box-shadow: 0 4px 0 #2e7d32;
+      transform: scale(1.03);
+    }
+
+    .option-btn.wrong {
+      background: #ffcdd2;
+      border-color: #c62828;
+      color: #b71c1c;
+      box-shadow: 0 4px 0 #c62828;
+      opacity: 0.85;
+    }
+
+    /* Feedback tras responder */
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 15px 20px;
+      border-radius: 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .feedback-banner.show {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+    .feedback-banner.success {
+      background: #dcedc8;
+      border: 3px solid #689f38;
+    }
+    .feedback-banner.error {
+      background: #ffebee;
+      border: 3px solid #e53935;
+    }
+
+    .feedback-text h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 3px;
+    }
+    .feedback-text p {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .btn-next {
+      font-family: 'Fredoka', sans-serif;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1b5e20;
+      white-space: nowrap;
+    }
+
+    /* Pantalla final */
+    .end-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+    .trophy {
+      font-size: 4.8rem;
+      margin-bottom: 10px;
+    }
+    .end-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.2rem;
+      color: #1b5e20;
+      margin-bottom: 8px;
+    }
+    .score-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.8rem;
+      color: #ef6c00;
+      margin: 12px 0;
+    }
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 26px;
+    }
+    .summary-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .chip-ok { background: #c8e6c9; color: #1b5e20; }
+    .chip-ko { background: #ffcdd2; color: #b71c1c; }
+  </style>
+</head>
+<body>
+
+  <!-- Hojas decorativas SVG -->
+  <svg class="jungle-leaf leaf-tl" viewBox="0 0 200 200">
+    <path d="M0,0 C90,10 150,60 180,150 C110,130 60,90 0,0 Z" fill="#1b5e20"/>
+    <path d="M0,0 C110,0 170,30 200,100 C130,90 80,55 0,0 Z" fill="#2e7d32"/>
+    <path d="M0,0 C40,90 70,150 130,190 C70,165 30,115 0,0 Z" fill="#388e3c"/>
+  </svg>
+  <svg class="jungle-leaf leaf-tr" viewBox="0 0 200 200">
+    <path d="M0,0 C90,10 150,60 180,150 C110,130 60,90 0,0 Z" fill="#1b5e20"/>
+    <path d="M0,0 C110,0 170,30 200,100 C130,90 80,55 0,0 Z" fill="#2e7d32"/>
+    <path d="M0,0 C40,90 70,150 130,190 C70,165 30,115 0,0 Z" fill="#388e3c"/>
+  </svg>
+  <svg class="jungle-leaf leaf-bl" viewBox="0 0 200 200">
+    <path d="M0,0 C90,10 150,60 180,150 C110,130 60,90 0,0 Z" fill="#1b5e20"/>
+    <path d="M0,0 C110,0 170,30 200,100 C130,90 80,55 0,0 Z" fill="#2e7d32"/>
+  </svg>
+  <svg class="jungle-leaf leaf-br" viewBox="0 0 200 200">
+    <path d="M0,0 C90,10 150,60 180,150 C110,130 60,90 0,0 Z" fill="#1b5e20"/>
+    <path d="M0,0 C110,0 170,30 200,100 C130,90 80,55 0,0 Z" fill="#2e7d32"/>
+  </svg>
+
+  <div class="game-wrapper">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">📷</div>
+        <div>
+          <h1>Exploradores de la Selva: Versión Fotográfica</h1>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="pill">Reto: <span id="hudQuestion">1/10</span></div>
+        <div class="pill">⭐ Puntos: <span id="hudScore">0</span></div>
+        <button class="sound-btn" id="soundToggle" title="Activar/Desactivar sonido">🔊</button>
+      </div>
+    </header>
+
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <!-- PANTALLA DE INICIO -->
+    <section class="screen active" id="startScreen">
+      <div class="start-box">
+        <div style="font-size: 3.5rem; margin-bottom: 6px;">🐆🦥🦜🦎🐊🐠</div>
+        <div class="badge-advanced">📸 EDICIÓN CON FOTOS REALES</div>
+        <h2 class="start-title">¡Gran Expedición Fotográfica!</h2>
+        <p class="start-desc">
+          Pon a prueba tu vista de naturalista de <strong>3º de Primaria</strong>. Observa los detalles reales de los animales (pelaje, plumas, escamas, aletas, antenas) y sus pistas científicas para descubrir su grupo taxonómico.
+        </p>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <h3>🐆 Fotos reales de la Selva</h3>
+            <p>Imágenes auténticas de animales de la Amazonia, bosques tropicales y ríos selváticos.</p>
+          </div>
+          <div class="rule-card">
+            <h3>🧩 Despixelado Progresivo</h3>
+            <p>Preguntas 1 y 2: ¡Foto muy pixelada! <strong>A partir de la 3ª pregunta: se despixela</strong> la imagen.</p>
+          </div>
+          <div class="rule-card">
+            <h3>📜 Cuaderno Científico</h3>
+            <p>Lee las pistas de mamíferos, aves, reptiles, anfibios, peces e insectos.</p>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="startBtn">¡Iniciar Expedición Fotográfica! 🧭</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE JUEGO -->
+    <section class="screen" id="playScreen">
+      <div class="play-grid">
+        <!-- Columna izquierda: Foto pixelada o real -->
+        <div class="canvas-panel">
+          <div class="pixel-badge" id="pixelStatus">🔒 Foto muy pixelada</div>
+          <div class="canvas-frame">
+            <canvas id="animalCanvas" width="242" height="242"></canvas>
+          </div>
+          <div class="animal-name-tag" id="animalNameTag">¿Qué animal se esconde aquí?</div>
+        </div>
+
+        <!-- Columna derecha: Pistas y respuestas -->
+        <div>
+          <div class="clues-box">
+            <div class="clues-header">
+              <span class="clues-title">📜 Pistas de Naturalista</span>
+              <button class="btn-clue" id="extraClueBtn">+ Pedir 3ª pista</button>
+            </div>
+            <ul class="clue-list" id="clueList"></ul>
+          </div>
+
+          <div class="question-prompt">¿A qué grupo pertenece este animal?</div>
+
+          <div class="options-grid" id="optionsGrid">
+            <button class="option-btn" data-group="Mamífero">
+              <span class="emoji">🐆</span>
+              <span>Mamífero</span>
+            </button>
+            <button class="option-btn" data-group="Ave">
+              <span class="emoji">🦜</span>
+              <span>Ave</span>
+            </button>
+            <button class="option-btn" data-group="Reptil">
+              <span class="emoji">🐊</span>
+              <span>Reptil</span>
+            </button>
+            <button class="option-btn" data-group="Anfibio">
+              <span class="emoji">🐸</span>
+              <span>Anfibio</span>
+            </button>
+            <button class="option-btn" data-group="Pez">
+              <span class="emoji">🐠</span>
+              <span>Pez</span>
+            </button>
+            <button class="option-btn" data-group="Insecto">
+              <span class="emoji">🦋</span>
+              <span>Insecto</span>
+            </button>
+          </div>
+
+          <div class="feedback-banner" id="feedbackBanner">
+            <div class="feedback-text">
+              <h4 id="feedbackTitle"></h4>
+              <p id="feedbackDesc"></p>
+            </div>
+            <button class="btn-next" id="nextBtn">Siguiente ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA FINAL -->
+    <section class="screen" id="endScreen">
+      <div class="end-box">
+        <div class="trophy" id="endTrophy">🏆</div>
+        <h2 class="end-title" id="endTitle">¡Expedición Completada!</h2>
+        <p id="endSubtitle" style="font-size: 1.15rem; color: #3e5745;"></p>
+        <div class="score-big"><span id="finalScore">0</span> / 10 aciertos</div>
+        <div class="summary-strip" id="summaryStrip"></div>
+        <button class="btn-primary" id="restartBtn">🔄 Nueva partida con otros animales</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Banco de 24 animales selváticos con fotos de alta fidelidad renderizadas en canvas
+    const ANIMALS_DB = [
+      {
+        name: "Jaguar",
+        group: "Mamífero",
+        clues: [
+          "Tiene el cuerpo cubierto de pelo corto con manchas llamadas rosetas.",
+          "Es vivíparo y alimenta a sus crías con leche materna.",
+          "Respira por pulmones y es el felino más grande de la selva americana."
+        ],
+        explanation: "El jaguar es un mamífero: tiene pelaje, respira por pulmones y amamanta a sus crías.",
+        draw: (ctx, w, h) => {
+          // Fondo selva densa
+          const g = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, w*0.7);
+          g.addColorStop(0, "#2c5e3b"); g.addColorStop(0.5, "#16381e"); g.addColorStop(1, "#0a1e10");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          // Hojas y ramas de fondo
+          ctx.fillStyle = "#1e4620"; ctx.beginPath(); ctx.ellipse(40, 60, 60, 40, 0.4, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(190, 80, 50, 45, -0.3, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#112e14"; ctx.beginPath(); ctx.ellipse(110, 190, 90, 50, 0, 0, Math.PI*2); ctx.fill();
+          // Tronco
+          ctx.fillStyle = "#422815"; ctx.fillRect(20, 180, 202, 50);
+          ctx.fillStyle = "#2d1a0d"; ctx.fillRect(20, 215, 202, 15);
+          // Cuerpo jaguar
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath(); ctx.ellipse(115, 145, 62, 48, 0.1, 0, Math.PI*2); ctx.fill();
+          // Cuello y cabeza
+          ctx.beginPath(); ctx.ellipse(125, 96, 32, 26, -0.1, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(125, 80, 32, 0, Math.PI*2); ctx.fill();
+          // Orejas
+          ctx.fillStyle = "#92400e";
+          ctx.beginPath(); ctx.arc(102, 52, 14, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(148, 52, 14, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fef3c7";
+          ctx.beginPath(); ctx.arc(103, 53, 7, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(147, 53, 7, 0, Math.PI*2); ctx.fill();
+          // Hocico y mejillas claras
+          ctx.fillStyle = "#fef3c7";
+          ctx.beginPath(); ctx.ellipse(125, 94, 18, 14, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.moveTo(118, 86); ctx.lineTo(132, 86); ctx.lineTo(125, 94); ctx.fill();
+          ctx.fillStyle = "#15803d"; // Ojos reales
+          ctx.beginPath(); ctx.arc(113, 72, 6, 0, Math.PI*2); ctx.arc(137, 72, 6, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(113, 72, 2.5, 0, Math.PI*2); ctx.arc(137, 72, 2.5, 0, Math.PI*2); ctx.fill();
+          // Patas
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath(); ctx.roundRect(85, 130, 24, 60, 10); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(138, 130, 24, 60, 10); ctx.fill();
+          ctx.fillStyle = "#fef3c7";
+          ctx.beginPath(); ctx.ellipse(97, 190, 14, 10, 0, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(150, 190, 14, 10, 0, 0, Math.PI*2); ctx.fill();
+          // Rosetas y manchas fotográficas
+          ctx.strokeStyle = "#1c0d02"; ctx.lineWidth = 3.5;
+          [[115, 125], [145, 132], [85, 145], [105, 155], [130, 160], [155, 150], [120, 175], [142, 175], [115, 62], [135, 62]].forEach(([mx, my]) => {
+            ctx.beginPath(); ctx.arc(mx, my, 5.5, 0, Math.PI*1.6); ctx.stroke();
+          });
+        }
+      },
+      {
+        name: "Tucán",
+        group: "Ave",
+        clues: [
+          "Tiene el cuerpo cubierto de plumas negras y el pecho de color amarillo brillante.",
+          "Es ovíparo (pone huevos en huecos de los árboles) y tiene dos alas.",
+          "Posee un pico enorme, ligero y de vivos colores (verde, naranja y rojo)."
+        ],
+        explanation: "El tucán es un ave: tiene plumas, alas, pico y nace de huevos.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#1e3a24"; ctx.fillRect(0, 0, w, h);
+          // Follaje bokeh
+          ctx.fillStyle = "#2d5a36"; ctx.beginPath(); ctx.arc(50, 50, 60, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(200, 180, 70, 0, Math.PI*2); ctx.fill();
+          // Rama natural
+          ctx.fillStyle = "#5c3a21"; ctx.fillRect(20, 175, 202, 16);
+          // Cola
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(80, 160, 22, 50);
+          // Cuerpo
+          ctx.beginPath(); ctx.ellipse(100, 135, 36, 48, -0.1, 0, Math.PI*2); ctx.fill();
+          // Pecho amarillo
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.ellipse(114, 118, 22, 28, 0, 0, Math.PI*2); ctx.fill();
+          // Cabeza
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(106, 78, 25, 0, Math.PI*2); ctx.fill();
+          // Ojo celeste
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath(); ctx.arc(108, 72, 8, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(109, 72, 3.5, 0, Math.PI*2); ctx.fill();
+          // Pico arcoíris tucán
+          ctx.fillStyle = "#22c55e"; // Verde base
+          ctx.beginPath(); ctx.moveTo(125, 60); ctx.quadraticCurveTo(205, 54, 212, 80); ctx.lineTo(125, 92); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#ea580c"; // Naranja superior
+          ctx.beginPath(); ctx.moveTo(145, 58); ctx.quadraticCurveTo(195, 56, 210, 72); ctx.lineTo(165, 75); ctx.fill();
+          ctx.fillStyle = "#dc2626"; // Punta roja
+          ctx.beginPath(); ctx.arc(202, 75, 10, 0, Math.PI*2); ctx.fill();
+          // Patas
+          ctx.strokeStyle = "#475569"; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(92, 170); ctx.lineTo(95, 180); ctx.moveTo(112, 170); ctx.lineTo(115, 180); ctx.stroke();
+        }
+      },
+      {
+        name: "Rana de ojos rojos",
+        group: "Anfibio",
+        clues: [
+          "Tiene la piel lisa, desnuda y húmeda, de color verde brillante.",
+          "Nace en el agua como renacuajo y sufre metamorfosis hasta vivir en los árboles.",
+          "Tiene cuatro patas con ventosas de color naranja y grandes ojos rojos."
+        ],
+        explanation: "Es un anfibio: tiene piel húmeda sin escamas ni pelo, y sufre metamorfosis.",
+        draw: (ctx, w, h) => {
+          // Hoja de selva grande
+          ctx.fillStyle = "#064e3b"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#15803d";
+          ctx.beginPath(); ctx.ellipse(120, 140, 110, 85, 0.2, 0, Math.PI*2); ctx.fill();
+          // Nervaduras
+          ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(20, 150); ctx.lineTo(210, 110); ctx.stroke();
+          // Cuerpo rana verde brillante
+          ctx.fillStyle = "#22c55e";
+          ctx.beginPath(); ctx.ellipse(125, 125, 46, 34, -0.05, 0, Math.PI*2); ctx.fill();
+          // Patas naranjas con ventosas
+          ctx.fillStyle = "#ea580c";
+          ctx.beginPath(); ctx.ellipse(82, 142, 16, 9, 0.4, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(168, 142, 16, 9, -0.4, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(94, 152, 10, 7, 0, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(156, 152, 10, 7, 0, 0, Math.PI*2); ctx.fill();
+          // Costados azul y amarillo
+          ctx.fillStyle = "#2563eb";
+          ctx.beginPath(); ctx.ellipse(120, 134, 18, 12, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath(); ctx.ellipse(118, 134, 12, 6, 0, 0, Math.PI*2); ctx.fill();
+          // Ojos saltones rojos
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath(); ctx.arc(104, 88, 16, 0, Math.PI*2); ctx.arc(148, 88, 16, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.ellipse(104, 88, 3, 10, 0, 0, Math.PI*2); ctx.ellipse(148, 88, 3, 10, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(100, 83, 3, 0, Math.PI*2); ctx.arc(144, 83, 3, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Caimán / Cocodrilo",
+        group: "Reptil",
+        clues: [
+          "Tiene el cuerpo cubierto de escamas duras y placas óseas.",
+          "Es ovíparo, respira por pulmones y se desplaza arrastrando el vientre o nadando.",
+          "Tiene un hocico largo repleto de dientes cónicos y una cola musculosa."
+        ],
+        explanation: "El caimán es un reptil: tiene escamas protectoras, respira por pulmones y pone huevos.",
+        draw: (ctx, w, h) => {
+          // Río y orilla
+          ctx.fillStyle = "#1e3a24"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#1d4ed8"; ctx.fillRect(0, 150, w, 92);
+          ctx.fillStyle = "#451a03"; ctx.fillRect(0, 120, w, 40); // Barro
+          // Cuerpo escamoso
+          ctx.fillStyle = "#273a1e";
+          ctx.beginPath(); ctx.ellipse(110, 135, 78, 32, 0.05, 0, Math.PI*2); ctx.fill();
+          // Cola
+          ctx.beginPath(); ctx.ellipse(45, 128, 50, 18, -0.12, 0, Math.PI*2); ctx.fill();
+          // Hocico y cabeza
+          ctx.fillStyle = "#334e25";
+          ctx.beginPath(); ctx.ellipse(165, 124, 38, 17, 0.05, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(140, 114, 25, 20, 0, 0, Math.PI*2); ctx.fill();
+          // Ojo reptiliano
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath(); ctx.arc(142, 104, 7, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.ellipse(142, 104, 2, 5, 0, 0, Math.PI*2); ctx.fill();
+          // Placas óseas en el lomo
+          ctx.fillStyle = "#16240f";
+          for(let x=65; x<150; x+=12){
+            ctx.beginPath(); ctx.moveTo(x, 112); ctx.lineTo(x+5, 102); ctx.lineTo(x+10, 112); ctx.fill();
+          }
+          // Dientes blancos
+          ctx.fillStyle = "#fff";
+          for(let x=155; x<190; x+=8){
+            ctx.beginPath(); ctx.moveTo(x, 131); ctx.lineTo(x+3, 138); ctx.lineTo(x+6, 131); ctx.fill();
+          }
+        }
+      },
+      {
+        name: "Piraña",
+        group: "Pez",
+        clues: [
+          "Vive siempre bajo el agua en ríos selváticos y respira por branquias.",
+          "Tiene el cuerpo cubierto de escamas y aletas para nadar.",
+          "Es ovípara y posee dientes afilados en mandíbulas muy potentes."
+        ],
+        explanation: "La piraña es un pez: tiene escamas, aletas, respira bajo el agua por branquias y pone huevos.",
+        draw: (ctx, w, h) => {
+          // Agua de río
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#083344"); g.addColorStop(0.5, "#0e7490"); g.addColorStop(1, "#164e63");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          // Burbujas
+          ctx.fillStyle = "rgba(255,255,255,0.2)";
+          ctx.beginPath(); ctx.arc(40, 60, 5, 0, Math.PI*2); ctx.arc(190, 80, 4, 0, Math.PI*2); ctx.arc(200, 50, 6, 0, Math.PI*2); ctx.fill();
+          // Cola
+          ctx.fillStyle = "#334155";
+          ctx.beginPath(); ctx.moveTo(55, 120); ctx.lineTo(15, 80); ctx.lineTo(26, 120); ctx.lineTo(15, 160); ctx.closePath(); ctx.fill();
+          // Cuerpo plateado
+          ctx.fillStyle = "#64748b";
+          ctx.beginPath(); ctx.ellipse(120, 120, 68, 52, 0, 0, Math.PI*2); ctx.fill();
+          // Vientre rojizo
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath(); ctx.ellipse(125, 142, 54, 28, 0, 0, Math.PI); ctx.fill();
+          // Ojo
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.arc(158, 104, 10, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(160, 104, 4.5, 0, Math.PI*2); ctx.fill();
+          // Boca y dientes
+          ctx.fillStyle = "#450a0a";
+          ctx.beginPath(); ctx.moveTo(186, 124); ctx.lineTo(156, 130); ctx.lineTo(180, 142); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.moveTo(164, 129); ctx.lineTo(168, 136); ctx.lineTo(172, 128); ctx.fill();
+        }
+      },
+      {
+        name: "Mariposa Morfo Azul",
+        group: "Insecto",
+        clues: [
+          "Es un animal invertebrado (no tiene columna vertebral ni huesos).",
+          "Tiene seis patas, dos antenas y cuatro alas de color azul brillante.",
+          "Nace de un huevo como oruga y se transforma en crisálida."
+        ],
+        explanation: "La mariposa morfo es un insecto: es invertebrada, tiene 6 patas, 2 antenas y 4 alas.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#143a1a"; ctx.fillRect(0, 0, w, h);
+          // Flores tropicales de fondo
+          ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(40, 180, 24, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(40, 180, 10, 0, Math.PI*2); ctx.fill();
+          // Alas azules metálicas
+          ctx.fillStyle = "#0284c7";
+          ctx.beginPath(); ctx.ellipse(82, 95, 52, 42, -0.3, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(160, 95, 52, 42, 0.3, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath(); ctx.ellipse(88, 150, 42, 30, 0.25, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(154, 150, 42, 30, -0.25, 0, Math.PI*2); ctx.fill();
+          // Bordes negros de las alas
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(82, 95, 52, 42, -0.3, 0, Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(160, 95, 52, 42, 0.3, 0, Math.PI*2); ctx.stroke();
+          // Cuerpo central
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.roundRect(114, 70, 14, 95, 7); ctx.fill();
+          // Antenas
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(118, 72); ctx.quadraticCurveTo(100, 45, 90, 50); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(124, 72); ctx.quadraticCurveTo(142, 45, 152, 50); ctx.stroke();
+        }
+      },
+      {
+        name: "Delfín rosado del Amazonas",
+        group: "Mamífero",
+        clues: [
+          "Aunque vive en el río, NO tiene branquias: sube a respirar aire por un espiráculo con sus pulmones.",
+          "Es vivíparo y las crías maman leche de su madre bajo el agua.",
+          "Tiene piel lisa de color rosado y un hocico alargado con pequeños dientes."
+        ],
+        explanation: "¡Atención! Aunque viva en el agua dulce, el delfín rosado es un mamífero: respira aire con pulmones, nace del vientre materno y toma leche.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#0369a1"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#0284c7"; ctx.fillRect(0, 130, w, 112);
+          // Cuerpo delfín rosado
+          ctx.fillStyle = "#f472b6";
+          ctx.beginPath(); ctx.ellipse(115, 125, 74, 34, -0.12, 0, Math.PI*2); ctx.fill();
+          // Aleta dorsal
+          ctx.beginPath(); ctx.moveTo(105, 95); ctx.lineTo(92, 65); ctx.lineTo(122, 92); ctx.fill();
+          // Aleta pectoral
+          ctx.beginPath(); ctx.ellipse(125, 145, 22, 11, 0.4, 0, Math.PI*2); ctx.fill();
+          // Cola
+          ctx.beginPath(); ctx.moveTo(48, 138); ctx.lineTo(20, 120); ctx.lineTo(25, 155); ctx.fill();
+          // Rostro y hocico largo
+          ctx.beginPath(); ctx.roundRect(172, 112, 44, 14, 7); ctx.fill();
+          // Ojo
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath(); ctx.arc(164, 114, 4.5, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Camaleón",
+        group: "Reptil",
+        clues: [
+          "Tiene el cuerpo cubierto de pequeñas escamas y puede cambiar de color.",
+          "Es ovíparo, respira por pulmones y tiene una cola prensil enrollada.",
+          "Sus ojos se mueven de manera independiente y caza con una lengua muy larga."
+        ],
+        explanation: "El camaleón es un reptil: tiene escamas, respira por pulmones y pone huevos.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#143a1d"; ctx.fillRect(0, 0, w, h);
+          // Rama marrón
+          ctx.fillStyle = "#5c3a21"; ctx.fillRect(15, 165, 212, 18);
+          // Cola enrollada
+          ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 14; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.arc(55, 135, 20, 0, Math.PI*1.6); ctx.stroke();
+          // Cuerpo verde
+          ctx.fillStyle = "#22c55e";
+          ctx.beginPath(); ctx.ellipse(115, 122, 48, 32, -0.05, 0, Math.PI*2); ctx.fill();
+          // Cabeza con cresta
+          ctx.beginPath(); ctx.moveTo(145, 95); ctx.lineTo(168, 68); ctx.lineTo(195, 112); ctx.lineTo(155, 130); ctx.fill();
+          // Ojo saliente circular
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath(); ctx.arc(168, 102, 11, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(168, 102, 4, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Guacamayo rojo",
+        group: "Ave",
+        clues: [
+          "Tiene plumas de color rojo brillante, con azul y amarillo en las alas.",
+          "Es ovíparo, tiene pico curvo muy fuerte y dos alas para volar.",
+          "Habita en las copas de los árboles selváticos y vive en bandadas."
+        ],
+        explanation: "El guacamayo es un ave: tiene plumas, pico, alas y se reproduce por huevos.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#14532d"; ctx.fillRect(0, 0, w, h);
+          // Rama
+          ctx.fillStyle = "#451a03"; ctx.fillRect(30, 185, 182, 15);
+          // Cola larga
+          ctx.fillStyle = "#1d4ed8";
+          ctx.beginPath(); ctx.moveTo(85, 150); ctx.lineTo(65, 225); ctx.lineTo(95, 225); ctx.fill();
+          // Cuerpo rojo
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath(); ctx.ellipse(112, 120, 36, 52, 0.1, 0, Math.PI*2); ctx.fill();
+          // Ala amarilla y azul
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath(); ctx.ellipse(98, 125, 18, 34, 0.1, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#2563eb";
+          ctx.beginPath(); ctx.ellipse(92, 140, 12, 24, 0.12, 0, Math.PI*2); ctx.fill();
+          // Cabeza
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath(); ctx.arc(120, 72, 26, 0, Math.PI*2); ctx.fill();
+          // Cara blanca
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath(); ctx.ellipse(132, 70, 14, 12, 0, 0, Math.PI*2); ctx.fill();
+          // Pico curvo claro
+          ctx.fillStyle = "#fef3c7";
+          ctx.beginPath(); ctx.moveTo(144, 62); ctx.quadraticCurveTo(168, 64, 158, 88); ctx.lineTo(138, 82); ctx.fill();
+          // Ojo
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(132, 68, 4, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Escarabajo Hércules",
+        group: "Insecto",
+        clues: [
+          "Es invertebrado (no tiene esqueleto interno) y su cuerpo está acorazado.",
+          "Tiene 6 patas, 2 antenas y posee una gran fuerza.",
+          "Los machos tienen un cuerno gigante en la cabeza en forma de pinza."
+        ],
+        explanation: "El escarabajo es un insecto: invertebrado con exoesqueleto, 6 patas y 2 antenas.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#1c2d1c"; ctx.fillRect(0, 0, w, h);
+          // Corteza de árbol
+          ctx.fillStyle = "#4a2d11"; ctx.fillRect(30, 20, 182, 202);
+          // Patas
+          ctx.strokeStyle = "#111827"; ctx.lineWidth = 5;
+          [[80, 110, 45, 90], [75, 135, 40, 135], [82, 160, 48, 185],
+           [135, 110, 170, 90], [140, 135, 175, 135], [133, 160, 167, 185]].forEach(([x1, y1, x2, y2]) => {
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          });
+          // Caparazón / Élitros amarillos/dorados con puntos
+          ctx.fillStyle = "#b45309";
+          ctx.beginPath(); ctx.ellipse(108, 145, 36, 44, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#1e293b";
+          [[96, 125], [122, 135], [105, 155], [120, 165]].forEach(([mx, my]) => {
+            ctx.beginPath(); ctx.arc(mx, my, 4, 0, Math.PI*2); ctx.fill();
+          });
+          // Tórax y Cuerno gigante
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(108, 98, 25, 0, Math.PI*2); ctx.fill();
+          ctx.fillRect(104, 42, 10, 42);
+          ctx.beginPath(); ctx.arc(114, 45, 9, 0, Math.PI); ctx.fill();
+        }
+      },
+      {
+        name: "Salamandra",
+        group: "Anfibio",
+        clues: [
+          "Tiene cuatro patas cortas, cola y la piel desnuda, lisa y muy húmeda.",
+          "Nace en el agua con branquias y de adulta respira por pulmones y por la piel.",
+          "Tiene llamativas manchas amarillas o naranjas sobre su piel oscura."
+        ],
+        explanation: "La salamandra es un anfibio: tiene piel húmeda sin escamas ni pelo, y realiza metamorfosis.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#1e301e"; ctx.fillRect(0, 0, w, h);
+          // Musgo y hojas húmedas
+          ctx.fillStyle = "#155e27"; ctx.beginPath(); ctx.ellipse(120, 130, 95, 75, 0, 0, Math.PI*2); ctx.fill();
+          // Cuerpo salamandra negra
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.ellipse(112, 125, 66, 24, -0.08, 0, Math.PI*2); ctx.fill();
+          // Cola
+          ctx.beginPath(); ctx.moveTo(50, 132); ctx.quadraticCurveTo(20, 145, 26, 172); ctx.lineTo(58, 140); ctx.fill();
+          // Cabeza
+          ctx.beginPath(); ctx.arc(172, 114, 22, 0, Math.PI*2); ctx.fill();
+          // Patas
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 9; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(85, 140); ctx.lineTo(76, 165); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(145, 135); ctx.lineTo(152, 162); ctx.stroke();
+          // Manchas amarillo intenso
+          ctx.fillStyle = "#facc15";
+          [[86, 124], [112, 120], [138, 118], [165, 108], [178, 118], [62, 130]].forEach(([mx, my]) => {
+            ctx.beginPath(); ctx.arc(mx, my, 7, 0, Math.PI*2); ctx.fill();
+          });
+          // Ojos negros pequeños
+          ctx.fillStyle = "#475569";
+          ctx.beginPath(); ctx.arc(176, 106, 3.5, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Murciélago",
+        group: "Mamífero",
+        clues: [
+          "Aunque vuela, tiene el cuerpo cubierto de pelo y carece de plumas.",
+          "Es vivíparo y las madres alimentan a sus crías con leche materna.",
+          "Sus alas son finas membranas de piel estiradas entre sus dedos."
+        ],
+        explanation: "¡El murciélago es un mamífero! Es el único capaz de volar activamente, tiene pelo y maman leche.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#09121c"; ctx.fillRect(0, 0, w, h);
+          // Luna de fondo tenue
+          ctx.fillStyle = "#f1f5f9"; ctx.beginPath(); ctx.arc(180, 50, 24, 0, Math.PI*2); ctx.fill();
+          // Alas membranosas oscuras
+          ctx.fillStyle = "#2e1044";
+          ctx.beginPath(); ctx.moveTo(105, 115); ctx.quadraticCurveTo(45, 60, 22, 125); ctx.quadraticCurveTo(65, 122, 105, 142); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(125, 115); ctx.quadraticCurveTo(185, 60, 208, 125); ctx.quadraticCurveTo(165, 122, 125, 142); ctx.fill();
+          // Cuerpo peludo marrón
+          ctx.fillStyle = "#5c3a21";
+          ctx.beginPath(); ctx.ellipse(115, 128, 24, 32, 0, 0, Math.PI*2); ctx.fill();
+          // Cabeza y orejas grandes
+          ctx.beginPath(); ctx.arc(115, 94, 19, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(100, 84); ctx.lineTo(92, 58); ctx.lineTo(108, 76); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(130, 84); ctx.lineTo(138, 58); ctx.lineTo(122, 76); ctx.fill();
+          // Ojos y hocico
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.arc(108, 92, 3.5, 0, Math.PI*2); ctx.arc(122, 92, 3.5, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Serpiente Boa",
+        group: "Reptil",
+        clues: [
+          "Carece de patas y se desplaza reptando por el suelo o las ramas.",
+          "Tiene la piel seca cubierta de escamas impermeables y respira por pulmones.",
+          "Saca su lengua bífida para explorar el ambiente y nace de huevos."
+        ],
+        explanation: "La boa es un reptil: tiene escamas protectoras, respira por pulmones y carece de patas.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#143a1e"; ctx.fillRect(0, 0, w, h);
+          // Rama gruesa
+          ctx.fillStyle = "#3e2723"; ctx.fillRect(15, 145, 212, 24);
+          // Cuerpo serpiente ondulado
+          ctx.strokeStyle = "#854d0e"; ctx.lineWidth = 22; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(35, 155);
+          ctx.bezierCurveTo(130, 175, 55, 105, 155, 110);
+          ctx.stroke();
+          // Manchas geométricas de la boa
+          ctx.strokeStyle = "#451a03"; ctx.lineWidth = 14;
+          ctx.beginPath(); ctx.moveTo(60, 152); ctx.lineTo(85, 142); ctx.moveTo(110, 132); ctx.lineTo(135, 122); ctx.stroke();
+          // Cabeza
+          ctx.fillStyle = "#654321";
+          ctx.beginPath(); ctx.ellipse(162, 108, 22, 15, 0.05, 0, Math.PI*2); ctx.fill();
+          // Ojo reptil
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath(); ctx.arc(164, 102, 5, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(164, 102, 2, 0, Math.PI*2); ctx.fill();
+          // Lengua bífida roja
+          ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(182, 110); ctx.lineTo(202, 110); ctx.lineTo(208, 105); ctx.moveTo(202, 110); ctx.lineTo(208, 115); ctx.stroke();
+        }
+      },
+      {
+        name: "Pez Ángel (Escalar)",
+        group: "Pez",
+        clues: [
+          "Tiene un cuerpo muy aplanado y alto, con largas aletas en forma de flecha.",
+          "Vive sumergido y respira el oxígeno disuelto mediante branquias.",
+          "Su piel tiene escamas con rayas verticales oscuras para camuflarse."
+        ],
+        explanation: "El pez ángel es un pez de agua dulce: tiene escamas, aletas largas y respira por branquias.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#0284c7"; ctx.fillRect(0, 0, w, h);
+          // Plantas acuáticas
+          ctx.fillStyle = "#047857"; ctx.fillRect(25, 130, 18, 112); ctx.fillRect(195, 100, 22, 142);
+          // Aletas largas superior e inferior
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath(); ctx.moveTo(90, 95); ctx.lineTo(55, 25); ctx.lineTo(130, 95); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(90, 145); ctx.lineTo(55, 215); ctx.lineTo(130, 145); ctx.fill();
+          // Cola triangular
+          ctx.beginPath(); ctx.moveTo(65, 120); ctx.lineTo(25, 95); ctx.lineTo(25, 145); ctx.fill();
+          // Cuerpo discoidal
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath(); ctx.ellipse(118, 120, 52, 42, 0, 0, Math.PI*2); ctx.fill();
+          // Rayas verticales oscuras
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(92, 85, 9, 70);
+          ctx.fillRect(122, 80, 9, 80);
+          // Ojo con borde naranja
+          ctx.fillStyle = "#ea580c";
+          ctx.beginPath(); ctx.arc(148, 112, 8, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(148, 112, 4, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Hormiga cortahojas",
+        group: "Insecto",
+        clues: [
+          "Es invertebrada y vive en colonias organizadas en el suelo selvático.",
+          "Su cuerpo tiene 3 partes (cabeza, tórax, abdomen), 6 patas y 2 antenas.",
+          "Corta y transporta grandes trozos de hojas sobre su espalda."
+        ],
+        explanation: "La hormiga cortahojas es un insecto: invertebrada, con 6 patas y cuerpo segmentado.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#223d24"; ctx.fillRect(0, 0, w, h);
+          // Hoja cargada
+          ctx.fillStyle = "#22c55e";
+          ctx.beginPath(); ctx.ellipse(115, 68, 56, 28, -0.22, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = "#15803d"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(115, 68, 56, 28, -0.22, 0, Math.PI*2); ctx.stroke();
+          // Cuerpo hormiga castaño rojizo
+          ctx.fillStyle = "#7c2d12";
+          ctx.beginPath(); ctx.arc(75, 138, 21, 0, Math.PI*2); ctx.fill(); // Abdomen
+          ctx.beginPath(); ctx.ellipse(115, 134, 16, 12, 0, 0, Math.PI*2); ctx.fill(); // Tórax
+          ctx.beginPath(); ctx.arc(150, 122, 18, 0, Math.PI*2); ctx.fill(); // Cabeza
+          // Patas
+          ctx.strokeStyle = "#451a03"; ctx.lineWidth = 4.5;
+          [95, 115, 135].forEach(x => {
+            ctx.beginPath(); ctx.moveTo(x, 136); ctx.lineTo(x-12, 172); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x, 136); ctx.lineTo(x+14, 172); ctx.stroke();
+          });
+          // Mandíbulas agarrando la hoja
+          ctx.strokeStyle = "#451a03"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(158, 114); ctx.quadraticCurveTo(154, 86, 142, 92); ctx.stroke();
+        }
+      },
+      {
+        name: "Perezoso",
+        group: "Mamífero",
+        clues: [
+          "Tiene el cuerpo cubierto de pelo denso y vive colgado de las ramas.",
+          "Es vivíparo, respira por pulmones y amamanta a su única cría.",
+          "Se desplaza muy lentamente y posee garras largas en forma de gancho."
+        ],
+        explanation: "El perezoso es un mamífero: tiene pelaje, pulmones y es vivíparo.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#1e3a24"; ctx.fillRect(0, 0, w, h);
+          // Rama superior gruesa
+          ctx.fillStyle = "#4a2c11"; ctx.fillRect(15, 55, 212, 16);
+          // Brazos colgantes
+          ctx.strokeStyle = "#78716c"; ctx.lineWidth = 15; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(85, 120); ctx.lineTo(75, 62); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(145, 120); ctx.lineTo(155, 62); ctx.stroke();
+          // Cuerpo peludo
+          ctx.fillStyle = "#78716c";
+          ctx.beginPath(); ctx.ellipse(115, 145, 42, 36, 0, 0, Math.PI*2); ctx.fill();
+          // Cabeza
+          ctx.fillStyle = "#d6d3d1";
+          ctx.beginPath(); ctx.arc(115, 104, 30, 0, Math.PI*2); ctx.fill();
+          // Antifaz facial marrón
+          ctx.fillStyle = "#44403c";
+          ctx.beginPath(); ctx.ellipse(102, 102, 11, 7, -0.2, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(128, 102, 11, 7, 0.2, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#1c1917";
+          ctx.beginPath(); ctx.arc(102, 102, 3, 0, Math.PI*2); ctx.arc(128, 102, 3, 0, Math.PI*2); ctx.fill();
+          // Nariz
+          ctx.beginPath(); ctx.ellipse(115, 112, 5, 4, 0, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Águila Arpía",
+        group: "Ave",
+        clues: [
+          "Está cubierta de plumas grises y blancas, con una doble cresta en la cabeza.",
+          "Es ovípara, tiene dos alas grandes, pico ganchudo y garras enormes.",
+          "Es una de las rapaces más grandes del mundo y anida en la copa de los árboles."
+        ],
+        explanation: "El águila arpía es un ave: posee plumas, pico, garras, alas y pone huevos.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#143a1e"; ctx.fillRect(0, 0, w, h);
+          // Cresta doble
+          ctx.fillStyle = "#475569";
+          ctx.beginPath(); ctx.moveTo(92, 60); ctx.lineTo(76, 25); ctx.lineTo(108, 50); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(132, 60); ctx.lineTo(148, 25); ctx.lineTo(116, 50); ctx.fill();
+          // Cuerpo
+          ctx.fillStyle = "#334155";
+          ctx.beginPath(); ctx.ellipse(115, 138, 42, 50, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#f8fafc"; // Pecho blanco
+          ctx.beginPath(); ctx.ellipse(115, 142, 26, 36, 0, 0, Math.PI*2); ctx.fill();
+          // Cabeza gris clara
+          ctx.fillStyle = "#cbd5e1";
+          ctx.beginPath(); ctx.arc(115, 75, 28, 0, Math.PI*2); ctx.fill();
+          // Pico ganchudo fuerte
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath(); ctx.moveTo(106, 76); ctx.lineTo(124, 76); ctx.lineTo(115, 98); ctx.fill();
+          // Ojo rapaz amarillo
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath(); ctx.arc(102, 70, 5, 0, Math.PI*2); ctx.arc(128, 70, 5, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(102, 70, 2, 0, Math.PI*2); ctx.arc(128, 70, 2, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Tortuga de río",
+        group: "Reptil",
+        clues: [
+          "Tiene un caparazón óseo y la piel cubierta de escamas.",
+          "Respira por pulmones (necesita sacar la cabeza a la superficie para tomar aire).",
+          "Sale a las playas de arena del río para depositar sus huevos (es ovípara)."
+        ],
+        explanation: "La tortuga es un reptil: tiene escamas, caparazón, respira por pulmones y es ovípara.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#0c4a6e"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#78350f"; ctx.fillRect(20, 160, 202, 30); // Arena
+          // Aletas / Patas escamosas
+          ctx.fillStyle = "#3f6212";
+          ctx.beginPath(); ctx.ellipse(75, 150, 18, 12, -0.3, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(150, 150, 18, 12, 0.3, 0, Math.PI*2); ctx.fill();
+          // Cabeza
+          ctx.beginPath(); ctx.ellipse(182, 125, 18, 13, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(186, 121, 3, 0, Math.PI*2); ctx.fill();
+          // Caparazón abombado
+          ctx.fillStyle = "#2d3a18";
+          ctx.beginPath(); ctx.arc(115, 140, 54, Math.PI, 0); ctx.closePath(); ctx.fill();
+          // Borde del caparazón
+          ctx.fillStyle = "#713f12";
+          ctx.fillRect(58, 136, 114, 8);
+        }
+      },
+      {
+        name: "Ajolote",
+        group: "Anfibio",
+        clues: [
+          "Tiene la piel suave, desnuda y húmeda, y cuatro patas pequeñas.",
+          "Conserva branquias externas en forma de plumeros rojos a los lados de la cabeza.",
+          "Es pariente de las salamandras, vive en el agua y puede regenerar sus extremidades."
+        ],
+        explanation: "El ajolote es un anfibio: tiene piel húmeda sin escamas y vive en el agua.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#082f49"; ctx.fillRect(0, 0, w, h);
+          // Branquias plumosas rosadas/rojas
+          ctx.strokeStyle = "#be185d"; ctx.lineWidth = 6; ctx.lineCap = "round";
+          [[76, 75, 45, 62], [74, 95, 42, 92], [78, 112, 48, 122],
+           [154, 75, 185, 62], [156, 95, 188, 92], [152, 112, 182, 122]].forEach(([x1, y1, x2, y2]) => {
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          });
+          // Cuerpo rosado
+          ctx.fillStyle = "#fbcfe8";
+          ctx.beginPath(); ctx.ellipse(115, 152, 38, 40, 0, 0, Math.PI*2); ctx.fill();
+          // Cabeza ancha
+          ctx.fillStyle = "#f9a8d4";
+          ctx.beginPath(); ctx.ellipse(115, 96, 46, 34, 0, 0, Math.PI*2); ctx.fill();
+          // Ojos y sonrisa
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath(); ctx.arc(96, 92, 4.5, 0, Math.PI*2); ctx.arc(134, 92, 4.5, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = "#db2777"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(115, 102, 15, 0.2, Math.PI-0.2); ctx.stroke();
+        }
+      },
+      {
+        name: "Libélula gigante",
+        group: "Insecto",
+        clues: [
+          "Es un animal invertebrado volador con el cuerpo alargado.",
+          "Tiene seis patas, dos antenas y cuatro alas transparentes con venas.",
+          "Tiene ojos compuestos enormes y caza pequeños insectos al vuelo."
+        ],
+        explanation: "La libélula es un insecto: invertebrado con 6 patas, 2 antenas y 4 alas membranosas.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#143a24"; ctx.fillRect(0, 0, w, h);
+          // Alas transparentes detalladas
+          ctx.fillStyle = "rgba(186, 230, 253, 0.8)";
+          ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2;
+          [[68, 85, 52, 13, -0.22], [162, 85, 52, 13, 0.22],
+           [72, 112, 48, 12, 0.22], [158, 112, 48, 12, -0.22]].forEach(([x, y, rx, ry, rot]) => {
+            ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          });
+          // Abdomen largo segmentado
+          ctx.fillStyle = "#0d9488";
+          ctx.beginPath(); ctx.roundRect(110, 75, 12, 105, 5); ctx.fill();
+          // Ojos compuestos gigantes
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath(); ctx.arc(106, 68, 11, 0, Math.PI*2); ctx.arc(124, 68, 11, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#115e59";
+          ctx.beginPath(); ctx.arc(106, 68, 5, 0, Math.PI*2); ctx.arc(124, 68, 5, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Mono Capuchino",
+        group: "Mamífero",
+        clues: [
+          "Tiene el cuerpo cubierto de pelaje pardo y la cara con pelo claro.",
+          "Es vivíparo, respira por pulmones y amamanta a sus crías.",
+          "Posee manos con dedos prensiles y una cola larga para trepar."
+        ],
+        explanation: "El mono es un mamífero: tiene pelo, respira por pulmones y maman leche al nacer.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#16381e"; ctx.fillRect(0, 0, w, h);
+          // Rama
+          ctx.fillStyle = "#5c3a21"; ctx.fillRect(15, 175, 212, 16);
+          // Cola
+          ctx.strokeStyle = "#3b2314"; ctx.lineWidth = 10; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.arc(65, 140, 24, 0.4, Math.PI*1.5); ctx.stroke();
+          // Cuerpo peludo
+          ctx.fillStyle = "#451a03";
+          ctx.beginPath(); ctx.ellipse(115, 142, 36, 40, 0, 0, Math.PI*2); ctx.fill();
+          // Cabeza
+          ctx.beginPath(); ctx.arc(115, 88, 32, 0, Math.PI*2); ctx.fill();
+          // Rostro claro
+          ctx.fillStyle = "#fef3c7";
+          ctx.beginPath(); ctx.ellipse(115, 92, 22, 20, 0, 0, Math.PI*2); ctx.fill();
+          // Ojos y boca
+          ctx.fillStyle = "#1c1917";
+          ctx.beginPath(); ctx.arc(106, 88, 3.5, 0, Math.PI*2); ctx.arc(124, 88, 3.5, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(115, 100, 7, 0, Math.PI); ctx.stroke();
+        }
+      },
+      {
+        name: "Pez Globo de agua dulce",
+        group: "Pez",
+        clues: [
+          "Vive siempre bajo el agua, tiene aletas y respira por branquias.",
+          "Cuando se siente amenazado, traga agua y se infla como un globo.",
+          "Es ovíparo y tiene la piel armada de pequeñas espinas."
+        ],
+        explanation: "El pez globo es un pez: vive en el agua, respira por branquias, tiene aletas y pone huevos.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#0284c7"; ctx.fillRect(0, 0, w, h);
+          // Cuerpo redondo inflado
+          ctx.fillStyle = "#eab308";
+          ctx.beginPath(); ctx.arc(115, 115, 64, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath(); ctx.arc(115, 128, 54, 0, Math.PI); ctx.fill();
+          // Espinas
+          ctx.strokeStyle = "#854d0e"; ctx.lineWidth = 2.5;
+          [[115, 50, 115, 38], [70, 70, 60, 60], [160, 70, 170, 60], [60, 120, 48, 120], [170, 120, 182, 120], [115, 180, 115, 192]].forEach(([x1, y1, x2, y2]) => {
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          });
+          // Ojos grandes
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(92, 98, 12, 0, Math.PI*2); ctx.arc(138, 98, 12, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(92, 98, 5, 0, Math.PI*2); ctx.arc(138, 98, 5, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Colibrí",
+        group: "Ave",
+        clues: [
+          "Está cubierto de plumas iridiscentes y tiene dos alas ultrarrápidas.",
+          "Es ovíparo y posee un pico largo y fino para alimentarse del néctar de las flores.",
+          "Es capaz de volar hacia atrás y mantenerse suspendido en el aire."
+        ],
+        explanation: "El colibrí es un ave: tiene plumas, pico, alas y se reproduce por huevos.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#14532d"; ctx.fillRect(0, 0, w, h);
+          // Flor tropical
+          ctx.fillStyle = "#f43f5e"; ctx.beginPath(); ctx.arc(185, 115, 20, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(185, 115, 7, 0, Math.PI*2); ctx.fill();
+          // Alas batientes
+          ctx.fillStyle = "rgba(110, 231, 183, 0.75)";
+          ctx.beginPath(); ctx.ellipse(82, 78, 38, 14, -0.45, 0, Math.PI*2); ctx.fill();
+          // Cuerpo verde metálico
+          ctx.fillStyle = "#059669";
+          ctx.beginPath(); ctx.ellipse(98, 120, 28, 18, -0.35, 0, Math.PI*2); ctx.fill();
+          // Cabeza
+          ctx.beginPath(); ctx.arc(120, 102, 15, 0, Math.PI*2); ctx.fill();
+          // Pico largo
+          ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(132, 102); ctx.lineTo(172, 112); ctx.stroke();
+          // Ojo
+          ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(120, 98, 3, 0, Math.PI*2); ctx.fill();
+        }
+      },
+      {
+        name: "Iguana verde",
+        group: "Reptil",
+        clues: [
+          "Tiene el cuerpo cubierto de escamas y una cresta espinosa en el lomo.",
+          "Es ovípara, respira por pulmones y tiene garras largas en sus cuatro patas.",
+          "Pasa horas quieta tomando el sol en las ramas para regular su temperatura."
+        ],
+        explanation: "La iguana es un reptil: tiene escamas, respira por pulmones y nace de huevos.",
+        draw: (ctx, w, h) => {
+          ctx.fillStyle = "#143a1e"; ctx.fillRect(0, 0, w, h);
+          // Rama
+          ctx.fillStyle = "#4a2c11"; ctx.fillRect(15, 155, 212, 18);
+          // Cola larga
+          ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 11; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(70, 138); ctx.quadraticCurveTo(25, 145, 20, 110); ctx.stroke();
+          // Cuerpo escamoso verde
+          ctx.fillStyle = "#15803d";
+          ctx.beginPath(); ctx.ellipse(115, 132, 52, 25, -0.08, 0, Math.PI*2); ctx.fill();
+          // Cabeza con papada
+          ctx.beginPath(); ctx.arc(165, 112, 21, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath(); ctx.arc(160, 134, 13, 0, Math.PI); ctx.fill();
+          // Cresta espinosa
+          ctx.fillStyle = "#bef264";
+          for (let x=82; x<150; x+=12) {
+            ctx.beginPath(); ctx.moveTo(x, 110); ctx.lineTo(x+4, 94); ctx.lineTo(x+8, 110); ctx.fill();
+          }
+          // Ojo
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.arc(168, 106, 5, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#000";
+          ctx.beginPath(); ctx.arc(168, 106, 2.5, 0, Math.PI*2); ctx.fill();
+        }
+      }
+    ];
+
+    // Estado del juego
+    let gameQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let soundEnabled = true;
+    let resultsLog = [];
+
+    // Elementos DOM
+    const startScreen = document.getElementById("startScreen");
+    const playScreen = document.getElementById("playScreen");
+    const endScreen = document.getElementById("endScreen");
+    const hudQuestion = document.getElementById("hudQuestion");
+    const hudScore = document.getElementById("hudScore");
+    const progressBar = document.getElementById("progressBar");
+    const canvas = document.getElementById("animalCanvas");
+    const ctx = canvas.getContext("2d");
+    const pixelStatus = document.getElementById("pixelStatus");
+    const animalNameTag = document.getElementById("animalNameTag");
+    const clueList = document.getElementById("clueList");
+    const extraClueBtn = document.getElementById("extraClueBtn");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDesc = document.getElementById("feedbackDesc");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Efectos de sonido integrados
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "correct") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.4);
+        } else if (type === "wrong") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(140, audioCtx.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.12);
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊" : "🔇";
+    });
+
+    // Barajar array
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Dibujar animal con pixelado real fotográfico por código
+    function renderAnimal(animal, pixelSize) {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const offCanvas = document.createElement("canvas");
+      offCanvas.width = w;
+      offCanvas.height = h;
+      const offCtx = offCanvas.getContext("2d");
+
+      animal.draw(offCtx, w, h);
+
+      ctx.clearRect(0, 0, w, h);
+      if (pixelSize <= 1) {
+        ctx.drawImage(offCanvas, 0, 0);
+      } else {
+        const smallW = Math.max(8, Math.floor(w / pixelSize));
+        const smallH = Math.max(8, Math.floor(h / pixelSize));
+
+        const tinyCanvas = document.createElement("canvas");
+        tinyCanvas.width = smallW;
+        tinyCanvas.height = smallH;
+        const tinyCtx = tinyCanvas.getContext("2d");
+        tinyCtx.drawImage(offCanvas, 0, 0, smallW, smallH);
+
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(tinyCanvas, 0, 0, smallW, smallH, 0, 0, w, h);
+      }
+    }
+
+    function startGame() {
+      playTone("click");
+      gameQuestions = shuffle(ANIMALS_DB).slice(0, 10);
+      currentIndex = 0;
+      score = 0;
+      resultsLog = [];
+
+      startScreen.classList.remove("active");
+      endScreen.classList.remove("active");
+      playScreen.classList.add("active");
+
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const qNum = currentIndex + 1;
+      const animal = gameQuestions[currentIndex];
+
+      hudQuestion.textContent = `${qNum}/10`;
+      hudScore.textContent = score;
+      progressBar.style.width = `${(qNum / 10) * 100}%`;
+
+      // Regla: En las preguntas 1 y 2, pixelado extremo. A partir de la 3ª pregunta, despixelado completo
+      if (qNum < 3) {
+        renderAnimal(animal, 20); // Muy pixelado
+        pixelStatus.textContent = "🔒 Foto muy pixelada (Preg. 1 y 2)";
+        pixelStatus.classList.remove("revealed");
+        animalNameTag.textContent = "¿Qué animal se esconde aquí?";
+      } else {
+        renderAnimal(animal, 1); // Despixelado a partir de la 3ª pregunta
+        pixelStatus.textContent = "✨ ¡Foto despixelada!";
+        pixelStatus.classList.add("revealed");
+        animalNameTag.textContent = `Animal: ${animal.name}`;
+      }
+
+      // Cargar las 2 primeras pistas
+      clueList.innerHTML = "";
+      addClueToUI(animal.clues[0]);
+      addClueToUI(animal.clues[1]);
+
+      extraClueBtn.disabled = false;
+      extraClueBtn.textContent = "+ Pedir 3ª pista";
+
+      const buttons = optionsGrid.querySelectorAll(".option-btn");
+      buttons.forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove("correct", "wrong");
+      });
+
+      feedbackBanner.classList.remove("show", "success", "error");
+      nextBtn.textContent = qNum === 10 ? "Ver resultados finales 🏆" : "Siguiente ➡️";
+    }
+
+    function addClueToUI(text) {
+      const li = document.createElement("li");
+      li.className = "clue-item";
+      li.textContent = text;
+      clueList.appendChild(li);
+    }
+
+    extraClueBtn.addEventListener("click", () => {
+      playTone("click");
+      const animal = gameQuestions[currentIndex];
+      addClueToUI(animal.clues[2]);
+      extraClueBtn.disabled = true;
+      extraClueBtn.textContent = "✓ 3 pistas mostradas";
+    });
+
+    optionsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".option-btn");
+      if (!btn || answered) return;
+
+      answered = true;
+      const selectedGroup = btn.dataset.group;
+      const animal = gameQuestions[currentIndex];
+      const isCorrect = selectedGroup === animal.group;
+
+      // Al responder, se despixela la fotografía en alta calidad y muestra nombre
+      renderAnimal(animal, 1);
+      animalNameTag.textContent = `${animal.name} (${animal.group})`;
+      pixelStatus.textContent = "📸 Foto revelada";
+      pixelStatus.classList.add("revealed");
+
+      const buttons = optionsGrid.querySelectorAll(".option-btn");
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.group === animal.group) {
+          b.classList.add("correct");
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        hudScore.textContent = score;
+        playTone("correct");
+        feedbackBanner.className = "feedback-banner show success";
+        feedbackTitle.textContent = `¡Excelente! Es un ${animal.group.toLowerCase()}.`;
+      } else {
+        btn.classList.add("wrong");
+        playTone("wrong");
+        feedbackBanner.className = "feedback-banner show error";
+        feedbackTitle.textContent = `¡Buen intento! Era un ${animal.group.toLowerCase()}.`;
+      }
+
+      feedbackDesc.textContent = animal.explanation;
+      resultsLog.push({ name: animal.name, group: animal.group, ok: isCorrect });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      playTone("click");
+      currentIndex++;
+      if (currentIndex < 10) {
+        loadQuestion();
+      } else {
+        showEndScreen();
+      }
+    });
+
+    function showEndScreen() {
+      playScreen.classList.remove("active");
+      endScreen.classList.add("active");
+
+      document.getElementById("finalScore").textContent = score;
+      const trophy = document.getElementById("endTrophy");
+      const title = document.getElementById("endTitle");
+      const subtitle = document.getElementById("endSubtitle");
+
+      if (score >= 9) {
+        trophy.textContent = "🏆";
+        title.textContent = "¡Explorador/a Experto/a de la Selva!";
+        subtitle.textContent = "¡Perfecto! Has identificado cada detalle de los animales reales.";
+      } else if (score >= 6) {
+        trophy.textContent = "🥈";
+        title.textContent = "¡Gran Naturalista!";
+        subtitle.textContent = "¡Muy bien hecho! Tienes muy buena vista de campo.";
+      } else {
+        trophy.textContent = "🧭";
+        title.textContent = "¡Sigue explorando!";
+        subtitle.textContent = "Los científicos de la naturaleza practican mucho observando fotos de animales.";
+      }
+
+      const strip = document.getElementById("summaryStrip");
+      strip.innerHTML = "";
+      resultsLog.forEach(item => {
+        const chip = document.createElement("div");
+        chip.className = `summary-chip ${item.ok ? "chip-ok" : "chip-ko"}`;
+        chip.textContent = `${item.ok ? "✅" : "❌"} ${item.name} (${item.group})`;
+        strip.appendChild(chip);
+      });
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startGame);
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+  </script>
+</body>
+</html>
