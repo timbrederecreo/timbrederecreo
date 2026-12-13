@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Número del Día Navideño · 3.º de Primaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #091d29;
+      --bg-mid: #10323f;
+      --bg-glow: rgba(245, 184, 65, 0.14);
+      --ivory: #fffdf9;
+      --ivory-soft: #faf3e4;
+      --pine: #155934;
+      --pine-dark: #0d3b22;
+      --pine-tint: #e4f3ea;
+      --holly: #be2525;
+      --holly-dark: #8e1818;
+      --holly-tint: #fdeaea;
+      --gold: #d99314;
+      --gold-soft: #f5ca5c;
+      --gold-tint: #fff8e1;
+      --frost: #eef7fc;
+      --frost-line: #c6e3f3;
+      --ink: #16242e;
+      --ink-sub: #4f6370;
+      --line: #e4d8be;
+      --shadow-lg: 0 20px 44px rgba(4, 14, 22, 0.36), 0 4px 14px rgba(4, 14, 22, 0.18);
+      --shadow-md: 0 10px 24px rgba(4, 14, 22, 0.18);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 8%, var(--bg-glow) 0%, transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(56, 163, 107, 0.14) 0%, transparent 36%),
+        linear-gradient(160deg, var(--bg-mid) 0%, var(--bg-deep) 56%, #05121a 100%);
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 54px;
+    }
+
+    .garland-bar {
+      width: 100%;
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--holly) 0px,
+        var(--holly) 32px,
+        var(--gold-soft) 32px,
+        var(--gold-soft) 44px,
+        #1e7d47 44px,
+        #1e7d47 76px,
+        var(--gold-soft) 76px,
+        var(--gold-soft) 88px
+      );
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 250, 238, 0.45);
+      font-size: 1rem;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-24px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.65;
+      }
+      86% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(105vh) translateX(24px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, rgba(255, 253, 249, 0.98), rgba(250, 243, 228, 0.96));
+      border: 1.5px solid rgba(217, 147, 20, 0.45);
+      border-radius: var(--radius-xl);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .badge-wreath {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--holly), var(--holly-dark));
+      border: 2px solid var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 18px rgba(142, 24, 24, 0.25);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      font-weight: 800;
+      color: var(--pine-dark);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span.accent-red {
+      color: var(--holly);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-top: 6px;
+    }
+
+    .pill-grade {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--pine-tint);
+      color: var(--pine-dark);
+      border: 1px solid #9fd4b5;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-top: 10px;
+    }
+
+    .controls-panel {
+      background: rgba(255, 253, 249, 0.96);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+
+    button.btn:hover {
+      transform: translateY(-1px);
+    }
+
+    button.btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-pine {
+      background: linear-gradient(180deg, #1b6e3f, var(--pine-dark));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 59, 34, 0.25);
+    }
+
+    .btn-berry {
+      background: linear-gradient(180deg, #d12d2d, var(--holly-dark));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(142, 24, 24, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f8cf5c, var(--gold));
+      color: #261900;
+      box-shadow: 0 4px 12px rgba(217, 147, 20, 0.28);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    .btn-active-toggle {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine-dark);
+    }
+
+    .day-indicator {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--pine-dark);
+      background: var(--gold-tint);
+      border: 1.5px solid #ecc762;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .day-pills-wrap {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(38px, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .day-pills-wrap {
+        grid-template-columns: repeat(5, minmax(44px, 1fr));
+      }
+    }
+
+    .day-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.94rem;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid #d9cfb8;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-pill:hover {
+      border-color: var(--holly);
+      color: var(--holly);
+      background: var(--holly-tint);
+    }
+
+    .day-pill.active {
+      background: linear-gradient(145deg, var(--holly), var(--holly-dark));
+      color: #fff;
+      border-color: var(--gold-soft);
+      box-shadow: 0 5px 12px rgba(142, 24, 24, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .day-pill.solved::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -3px;
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .number-spotlight {
+      background: linear-gradient(125deg, var(--holly) 0%, #8f1d1d 54%, var(--pine-dark) 100%);
+      border: 2px solid var(--gold-soft);
+      border-radius: var(--radius-xl);
+      padding: 24px 28px;
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+    }
+
+    @media (max-width: 760px) {
+      .number-spotlight {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+
+    .number-box {
+      background: var(--ivory);
+      color: var(--holly-dark);
+      border: 2px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 14px 28px;
+      min-width: 185px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .number-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pine);
+    }
+
+    .big-number {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.7rem, 6vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.06;
+      color: var(--holly-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .context-copy h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .context-copy h2 {
+        justify-content: center;
+      }
+    }
+
+    .context-copy p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.93);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .spotlight-badge {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(245, 202, 92, 0.65);
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .action-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .card-decomp::before { background: linear-gradient(90deg, var(--pine), #2ea861); }
+    .card-env::before { background: linear-gradient(90deg, #1d70b8, #4dabf7); }
+    .card-class::before { background: linear-gradient(90deg, var(--holly), #e8596c); }
+    .card-blocks::before { background: linear-gradient(90deg, var(--gold), #f5ca5c); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-chip {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .card-decomp .step-chip { background: var(--pine); }
+    .card-env .step-chip { background: #1d70b8; }
+    .card-class .step-chip { background: var(--holly); }
+    .card-blocks .step-chip { background: #a86c05; }
+
+    .card-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--ink-sub);
+      font-weight: 600;
+      line-height: 1.42;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 78px;
+    }
+
+    .input-group label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input.num-input, select.choice-select {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #d5cbb4;
+      background: #fff;
+      color: var(--ink);
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select.choice-select {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    input.num-input:focus, select.choice-select:focus {
+      outline: none;
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(21, 89, 52, 0.14);
+    }
+
+    input.is-correct, select.is-correct {
+      border-color: #228b4d;
+      background: #ebfbee;
+      color: #0e3f23;
+    }
+
+    input.is-wrong, select.is-wrong {
+      border-color: var(--holly);
+      background: #fff5f5;
+      color: var(--holly-dark);
+    }
+
+    .plus-sign {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--pine);
+      padding-top: 20px;
+    }
+
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .env-box {
+      background: var(--frost);
+      border: 1px solid var(--frost-line);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .env-box label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #145374;
+      margin-bottom: 6px;
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .class-grid, .env-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .class-box {
+      background: var(--ivory-soft);
+      border: 1px solid #e7d8b8;
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .class-box label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--holly-dark);
+      margin-bottom: 6px;
+    }
+
+    .blocks-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .block-stepper {
+      flex: 1;
+      min-width: 112px;
+      background: #fff;
+      border: 1.5px solid #e2d5b8;
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stepper-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stepper-name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stepper-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pine-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stepper-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid #cbbd9e;
+      background: var(--ivory-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .mini-btn:hover {
+      background: var(--gold-tint);
+      border-color: var(--gold);
+    }
+
+    .blocks-canvas {
+      min-height: 128px;
+      background: linear-gradient(180deg, #f6fbff 0%, #eaf5fb 100%);
+      border: 1.5px dashed #9fcce6;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .block-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #d4e8f4;
+      border-radius: 11px;
+      min-width: 72px;
+    }
+
+    .block-group-label {
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--ink-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .mb-millar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #ffd43b, var(--gold));
+      border: 2px solid #996300;
+      box-shadow: 3px 3px 0 rgba(153, 99, 0, 0.28);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #2b1900;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      line-height: 1.05;
+      text-align: center;
+      padding: 2px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mb-centena {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #2b9348, #1b6b32);
+      border: 2px solid #124822;
+      box-shadow: 2px 2px 0 rgba(18, 72, 34, 0.22);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 1.5px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .mb-centena span {
+      background: rgba(255, 255, 255, 0.42);
+      border-radius: 1px;
+      display: block;
+    }
+
+    .mb-decena {
+      width: 11px;
+      height: 34px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #ff922b, #e8590c);
+      border: 1.5px solid #a63a00;
+      box-shadow: 1.5px 1.5px 0 rgba(166, 58, 0, 0.22);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .mb-unidad {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff6b6b, var(--holly-dark));
+      border: 1.5px solid #7f1d1d;
+      box-shadow: 1px 1px 0 rgba(127, 29, 29, 0.22);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .canvas-empty {
+      width: 100%;
+      text-align: center;
+      color: #55768a;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 22px 8px;
+    }
+
+    .blocks-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .feedback-pill {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .feedback-pill.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .feedback-ok {
+      background: #d3f9d8;
+      color: #14532d;
+    }
+
+    .feedback-err {
+      background: #ffe3e3;
+      color: #991b1b;
+    }
+
+    .solution-box {
+      display: none;
+      background: var(--pine-tint);
+      border: 1px solid #8ce99a;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pine-dark);
+      line-height: 1.45;
+    }
+
+    .solution-box.visible {
+      display: block;
+    }
+
+    .bottom-bar {
+      background: rgba(255, 253, 249, 0.97);
+      border: 1.5px solid rgba(217, 147, 20, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .score-summary {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--pine-dark);
+    }
+
+    .status-banner {
+      display: none;
+      width: 100%;
+      background: var(--gold-tint);
+      border: 1px solid var(--gold);
+      color: #4a3200;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    @media print {
+      .garland-bar, .snow-layer, .controls-panel, .bottom-bar, .mini-btn, button.btn {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .solution-box {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="garland-bar"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="hero-header">
+      <div class="brand-group">
+        <div class="badge-wreath" aria-hidden="true">🎄</div>
+        <div>
+          <h1 class="hero-title">El Número del Día <span class="accent-red">Navideño</span></h1>
+          <p class="hero-subtitle">Numeración y cálculo · 4 retos rápidos en 10 tarjetas navideñas nuevas cada partida</p>
+          <div class="pill-grade">❄️ 3.º de Educación Primaria · 10 números por partida</div>
+        </div>
+      </div>
+      <div class="day-indicator" id="dayIndicator">Número 1 de 10</div>
+    </header>
+
+    <section class="controls-panel" aria-label="Selector de los 10 números de la partida">
+      <div class="controls-top-row">
+        <div class="nav-btn-group">
+          <button type="button" class="btn btn-outline" id="prevDayBtn">⬅ Anterior</button>
+          <button type="button" class="btn btn-outline" id="nextDayBtn">Siguiente ➡</button>
+          <button type="button" class="btn btn-gold" id="newRoundBtn">🔄 Nueva partida (10 números nuevos)</button>
+        </div>
+        <div class="nav-btn-group">
+          <button type="button" class="btn btn-pine" id="checkAllBtn">✅ Comprobar todo</button>
+          <button type="button" class="btn btn-outline" id="toggleSolutionsBtn">👁️ Ver soluciones</button>
+          <button type="button" class="btn btn-outline" id="clearCardBtn">🧹 Limpiar tarjeta</button>
+        </div>
+      </div>
+      <div class="day-pills-wrap" id="dayPills" role="tablist" aria-label="Elegir número del 1 al 10"></div>
+    </section>
+
+    <section class="number-spotlight" aria-live="polite">
+      <div class="number-box">
+        <div class="number-box-label">Número del día</div>
+        <div class="big-number" id="spotlightNumber">---</div>
+      </div>
+      <div class="context-copy">
+        <h2 id="spotlightTitle">🎄 Taller de Navidad</h2>
+        <p id="spotlightCtx">Cargando reto navideño...</p>
+      </div>
+      <div class="spotlight-badge" id="spotlightPlace">3.º Primaria</div>
+    </section>
+
+    <main class="actions-grid">
+      <!-- 1. DESCOMPONER -->
+      <article class="action-card card-decomp">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-chip">Reto 1</span>
+            <h3 class="card-title">Descomponerlo</h3>
+          </div>
+          <span aria-hidden="true">🎁</span>
+        </div>
+        <p class="card-desc">Escribe el valor de cada cifra según su posición (unidades de millar si tiene, centenas, decenas y unidades).</p>
+        <div class="input-row" id="decompInputs"></div>
+        <div class="card-footer-row">
+          <button type="button" class="btn btn-pine" id="checkDecompBtn">Comprobar</button>
+          <span class="feedback-pill" id="fbDecomp"></span>
+        </div>
+        <div class="solution-box" id="solDecomp"></div>
+      </article>
+
+      <!-- 2. CALCULAR SU ENTORNO -->
+      <article class="action-card card-env">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-chip">Reto 2</span>
+            <h3 class="card-title">Calcular su entorno</h3>
+          </div>
+          <span aria-hidden="true">🛷</span>
+        </div>
+        <p class="card-desc" id="envDesc">Calcula las relaciones numéricas pedidas para este número.</p>
+        <div class="env-grid" id="envGrid"></div>
+        <div class="card-footer-row">
+          <button type="button" class="btn btn-pine" id="checkEnvBtn">Comprobar</button>
+          <span class="feedback-pill" id="fbEnv"></span>
+        </div>
+        <div class="solution-box" id="solEnv"></div>
+      </article>
+
+      <!-- 3. CLASIFICAR -->
+      <article class="action-card card-class">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-chip">Reto 3</span>
+            <h3 class="card-title">Clasificarlo</h3>
+          </div>
+          <span aria-hidden="true">🔔</span>
+        </div>
+        <p class="card-desc">Indica si el número es <strong>par</strong> o <strong>impar</strong> y redondea a la <strong>decena más cercana</strong>.</p>
+        <div class="class-grid">
+          <div class="class-box">
+            <label for="paritySelect">¿Es par o impar?</label>
+            <select class="choice-select" id="paritySelect">
+              <option value="">Selecciona una opción...</option>
+              <option value="Par">Par</option>
+              <option value="Impar">Impar</option>
+            </select>
+          </div>
+          <div class="class-box">
+            <label for="roundTenInput">Redondeo a la decena más cercana</label>
+            <input type="number" class="num-input" id="roundTenInput" placeholder="Escribe aquí..." autocomplete="off" />
+          </div>
+        </div>
+        <div class="card-footer-row">
+          <button type="button" class="btn btn-pine" id="checkClassBtn">Comprobar</button>
+          <span class="feedback-pill" id="fbClass"></span>
+        </div>
+        <div class="solution-box" id="solClass"></div>
+      </article>
+
+      <!-- 4. REPRESENTARLO CON BLOQUES MULTIBASE -->
+      <article class="action-card card-blocks">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-chip">Reto 4</span>
+            <h3 class="card-title">Representarlo</h3>
+          </div>
+          <span aria-hidden="true">🧱</span>
+        </div>
+        <p class="card-desc">Construye el número desde cero usando unidades de millar (1.000), cuadrados (centenas), barras (decenas) y puntos (unidades).</p>
+        <div class="blocks-controls" id="blockSteppers"></div>
+        <div class="blocks-canvas" id="blocksCanvas" aria-label="Lienzo de bloques multibase"></div>
+        <div class="blocks-total-bar">
+          <span id="blocksTotalText">Valor en bloques: 0</span>
+          <button type="button" class="btn btn-outline" id="resetBlocksBtn" style="padding: 6px 11px; font-size: 0.8rem;">↩ Poner a 0</button>
+        </div>
+        <div class="card-footer-row">
+          <button type="button" class="btn btn-pine" id="checkBlocksBtn">Comprobar</button>
+          <span class="feedback-pill" id="fbBlocks"></span>
+        </div>
+        <div class="solution-box" id="solBlocks"></div>
+      </article>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="score-summary" id="scoreSummary">⭐ Tarjetas completadas: 0 / 10</div>
+      <div class="nav-btn-group">
+        <button type="button" class="btn btn-gold" id="copyHtmlBtn">📋 Copiar código HTML</button>
+        <button type="button" class="btn btn-berry" id="downloadHtmlBtn">💾 Descargar HTML</button>
+        <button type="button" class="btn btn-outline" id="printBtn">🖨️ Imprimir ficha</button>
+      </div>
+      <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+    </footer>
+  </div>
+
+  <script>
+    const ROUND_SIZE = 10;
+
+    // Contextos navideños variados para 3.º de Educación Primaria
+    const CHRISTMAS_CONTEXTS = [
+      { title: "Copos del taller", ctx: "Copos de nieve contados en el taller de juguetes" },
+      { title: "Luces de la plaza", ctx: "Bombillas encendidas en el gran árbol de Navidad" },
+      { title: "Galletas de jengibre", ctx: "Galletas horneadas para la merienda invernal" },
+      { title: "Cartas al Polo Norte", ctx: "Cartas recibidas en la oficina postal navideña" },
+      { title: "Bolas doradas", ctx: "Adornos brillantes preparados para el abeto" },
+      { title: "Cascabeles del trineo", ctx: "Cascabeles revisados antes del viaje nocturno" },
+      { title: "Cintas de regalo", ctx: "Centímetros de cinta roja para envolver paquetes" },
+      { title: "Huellas en la nieve", ctx: "Pisadas marcadas alrededor de la cabaña" },
+      { title: "Estrellas del cielo", ctx: "Estrellas observadas en una noche despejada de diciembre" },
+      { title: "Muñecos de nieve", ctx: "Muñecos levantados en el valle nevado" },
+      { title: "Piñas del bosque", ctx: "Piñas recogidas para elaborar coronas navideñas" },
+      { title: "Velas de la función", ctx: "Velas preparadas para el festival escolar" },
+      { title: "Saltos de los renos", ctx: "Saltos practicados en la pista helada" },
+      { title: "Cajas de regalos", ctx: "Paquetes etiquetados en el almacén navideño" },
+      { title: "Tabletas de turrón", ctx: "Porciones preparadas para compartir en clase" },
+      { title: "Notas de villancicos", ctx: "Notas musicales ensayadas por el coro" },
+      { title: "Bastones de caramelo", ctx: "Bastones dulces colocados en los calcetines" },
+      { title: "Kilómetros del trineo", ctx: "Kilómetros recorridos entre nubes blancas" },
+      { title: "Adornos de madera", ctx: "Figuras talladas por los duendes carpinteros" },
+      { title: "Postales navideñas", ctx: "Felicitaciones escritas para las familias" },
+      { title: "Piezas de puzzle", ctx: "Piezas encajadas en la mesa de invierno" },
+      { title: "Tazas de chocolate", ctx: "Tazas calientes servidas tras patinar" },
+      { title: "Campanas de plata", ctx: "Campanas colgadas en las ventanas del pueblo" },
+      { title: "Pompones de lana", ctx: "Pompones cosidos para los gorros de abrigo" }
+    ];
+
+    const ENV_MODES = ["prev_next", "pm10_100", 10, 100];
+
+    let currentRoundItems = [];
+    let userState = [];
+    let currentIdx = 0;
+    let showSolutionsGlobal = false;
+
+    function buildNumberEntry(id, number, contextObj, envType) {
+      const um = Math.floor(number / 1000);
+      const c = Math.floor((number % 1000) / 100);
+      const d = Math.floor((number % 100) / 10);
+      const u = number % 10;
+
+      const decompParts = [];
+      if (um > 0) decompParts.push(String(um * 1000));
+      if (c > 0) decompParts.push(String(c * 100));
+      if (d > 0) decompParts.push(String(d * 10));
+      if (u > 0) decompParts.push(String(u));
+
+      const placeParts = [];
+      if (um > 0) placeParts.push(`${um} UM`);
+      placeParts.push(`${c} C`, `${d} D`, `${u} U`);
+
+      const remTen = number % 10;
+      const roundTen = remTen >= 5 ? number + (10 - remTen) : number - remTen;
+
+      return {
+        id,
+        number,
+        title: contextObj.title,
+        ctx: contextObj.ctx,
+        envType,
+        um,
+        c,
+        d,
+        u,
+        decompStr: decompParts.join(" + ") || "0",
+        placeLabels: placeParts.join(" · "),
+        parity: number % 2 === 0 ? "Par" : "Impar",
+        roundTen,
+        prev: number - 1,
+        next: number + 1,
+        minus10: number - 10,
+        plus10: number + 10,
+        minus100: number - 100,
+        plus100: number + 100
+      };
+    }
+
+    function pickRandomDistinct(pool, count) {
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    // Genera 10 números navideños nuevos (mezcla equilibrada de 3 y 4 cifras) sin repetir dentro de la partida
+    function generateNewRound(announce = false) {
+      const usedNumbers = new Set();
+      const numbers = [];
+
+      // Garantizamos 5 números de 3 cifras (120-975) y 5 de 4 cifras (1020-4890)
+      for (let i = 0; i < ROUND_SIZE; i++) {
+        const isFourDigit = i % 2 === 1;
+        const min = isFourDigit ? 1050 : 120;
+        const max = isFourDigit ? 4995 : 995;
+        let candidate = min;
+        let safety = 0;
+        do {
+          candidate = Math.floor(Math.random() * (max - min + 1)) + min;
+          safety++;
+        } while (usedNumbers.has(candidate) && safety < 200);
+        usedNumbers.add(candidate);
+        numbers.push(candidate);
+      }
+
+      // Mezclamos el orden de aparición de los 10 números en la partida
+      for (let i = numbers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+      }
+
+      const chosenContexts = pickRandomDistinct(CHRISTMAS_CONTEXTS, ROUND_SIZE);
+
+      currentRoundItems = numbers.map((num, idx) => {
+        const mode = ENV_MODES[idx % ENV_MODES.length];
+        return buildNumberEntry(idx + 1, num, chosenContexts[idx], mode);
+      });
+
+      // Todos los campos empiezan completamente vacíos y los bloques en 0
+      userState = currentRoundItems.map(() => ({
+        decomp: {},
+        env: {},
+        parity: "",
+        roundTen: "",
+        blocks: { um: 0, c: 0, d: 0, u: 0 },
+        completed: false
+      }));
+
+      currentIdx = 0;
+      showSolutionsGlobal = false;
+      renderAll();
+
+      if (announce) {
+        showBanner("¡Nueva partida generada! Tienes 10 números navideños nuevos listos para jugar.");
+      }
+    }
+
+    function showBanner(msg) {
+      const banner = document.getElementById("statusBanner");
+      banner.textContent = msg;
+      banner.classList.add("visible");
+    }
+
+    (function initSnow() {
+      const layer = document.getElementById("snowLayer");
+      const flakes = ["❄", "❅", "✦", "•"];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement("div");
+        el.className = "snowflake";
+        el.textContent = flakes[i % flakes.length];
+        el.style.left = `${(i * 5) % 100}%`;
+        el.style.animationDuration = `${9 + (i % 7) * 2.1}s`;
+        el.style.animationDelay = `${-(i % 9) * 1.4}s`;
+        el.style.fontSize = `${0.85 + (i % 4) * 0.22}rem`;
+        layer.appendChild(el);
+      }
+    })();
+
+    function renderDayPills() {
+      const wrap = document.getElementById("dayPills");
+      wrap.innerHTML = "";
+      currentRoundItems.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-pill" +
+          (idx === currentIdx ? " active" : "") +
+          (userState[idx].completed ? " solved" : "");
+        btn.textContent = item.id;
+        btn.title = `Tarjeta ${item.id} de ${ROUND_SIZE} · ${item.title}`;
+        btn.addEventListener("click", () => {
+          saveCurrentInputsToState();
+          currentIdx = idx;
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function saveCurrentInputsToState() {
+      const st = userState[currentIdx];
+      if (!st) return;
+      document.querySelectorAll("[data-decomp-key]").forEach(inp => {
+        st.decomp[inp.dataset.decompKey] = inp.value;
+      });
+      document.querySelectorAll("[data-env-key]").forEach(inp => {
+        st.env[inp.dataset.envKey] = inp.value;
+      });
+      st.parity = document.getElementById("paritySelect").value;
+      st.roundTen = document.getElementById("roundTenInput").value;
+    }
+
+    function clearFeedbackClasses() {
+      document.querySelectorAll("input.num-input, select.choice-select").forEach(el => {
+        el.classList.remove("is-correct", "is-wrong");
+      });
+      document.querySelectorAll(".feedback-pill").forEach(pill => {
+        pill.className = "feedback-pill";
+        pill.textContent = "";
+      });
+    }
+
+    function setFeedback(pillId, ok, msg) {
+      const pill = document.getElementById(pillId);
+      pill.textContent = msg;
+      pill.className = `feedback-pill show ${ok ? "feedback-ok" : "feedback-err"}`;
+    }
+
+    function renderDecompCard(item, st) {
+      const container = document.getElementById("decompInputs");
+      container.innerHTML = "";
+      const fields = [];
+      if (item.um > 0) {
+        fields.push({ key: "um", label: "U. Millar" });
+      }
+      fields.push({ key: "c", label: "Centenas" });
+      fields.push({ key: "d", label: "Decenas" });
+      fields.push({ key: "u", label: "Unidades" });
+
+      fields.forEach((f, idx) => {
+        if (idx > 0) {
+          const plus = document.createElement("span");
+          plus.className = "plus-sign";
+          plus.textContent = "+";
+          container.appendChild(plus);
+        }
+        const grp = document.createElement("div");
+        grp.className = "input-group";
+        const lbl = document.createElement("label");
+        lbl.textContent = f.label;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.className = "num-input";
+        inp.dataset.decompKey = f.key;
+        inp.placeholder = "Escribe aquí...";
+        inp.autocomplete = "off";
+        inp.value = st.decomp[f.key] ?? "";
+        inp.addEventListener("input", () => {
+          st.decomp[f.key] = inp.value;
+        });
+        grp.appendChild(lbl);
+        grp.appendChild(inp);
+        container.appendChild(grp);
+      });
+
+      const sol = document.getElementById("solDecomp");
+      sol.innerHTML = `<strong>Descomposición:</strong> ${item.number} = ${item.decompStr} (${item.placeLabels})`;
+    }
+
+    function renderEnvCard(item, st) {
+      const grid = document.getElementById("envGrid");
+      const desc = document.getElementById("envDesc");
+      grid.innerHTML = "";
+
+      let envFields = [];
+      if (item.envType === "prev_next") {
+        desc.textContent = "Calcula el número anterior (−1), el posterior (+1) y suma o resta 10.";
+        envFields = [
+          { key: "prev", label: "Anterior (− 1)" },
+          { key: "next", label: "Posterior (+ 1)" },
+          { key: "minus10", label: "Menos 10 (− 10)" },
+          { key: "plus10", label: "Más 10 (+ 10)" }
+        ];
+      } else if (item.envType === 10) {
+        desc.textContent = "Escribe el anterior, el posterior y calcula −10 y +10.";
+        envFields = [
+          { key: "prev", label: "Anterior (− 1)" },
+          { key: "next", label: "Posterior (+ 1)" },
+          { key: "minus10", label: "Menos 10 (− 10)" },
+          { key: "plus10", label: "Más 10 (+ 10)" }
+        ];
+      } else if (item.envType === 100) {
+        desc.textContent = "Calcula el anterior, el posterior y suma o resta 100.";
+        envFields = [
+          { key: "prev", label: "Anterior (− 1)" },
+          { key: "next", label: "Posterior (+ 1)" },
+          { key: "minus100", label: "Menos 100 (− 100)" },
+          { key: "plus100", label: "Más 100 (+ 100)" }
+        ];
+      } else {
+        desc.textContent = "Suma y resta 10 y 100 al número del día.";
+        envFields = [
+          { key: "minus10", label: "Menos 10 (− 10)" },
+          { key: "plus10", label: "Más 10 (+ 10)" },
+          { key: "minus100", label: "Menos 100 (− 100)" },
+          { key: "plus100", label: "Más 100 (+ 100)" }
+        ];
+      }
+
+      envFields.forEach(f => {
+        const box = document.createElement("div");
+        box.className = "env-box";
+        const lbl = document.createElement("label");
+        lbl.textContent = f.label;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.className = "num-input";
+        inp.dataset.envKey = f.key;
+        inp.placeholder = "Escribe aquí...";
+        inp.autocomplete = "off";
+        inp.value = st.env[f.key] ?? "";
+        inp.addEventListener("input", () => {
+          st.env[f.key] = inp.value;
+        });
+        box.appendChild(lbl);
+        box.appendChild(inp);
+        grid.appendChild(box);
+      });
+
+      const sol = document.getElementById("solEnv");
+      const parts = envFields.map(f => `${f.label}: <strong>${item[f.key]}</strong>`);
+      sol.innerHTML = parts.join(" · ");
+    }
+
+    function renderClassCard(item, st) {
+      const sel = document.getElementById("paritySelect");
+      const inp = document.getElementById("roundTenInput");
+      sel.value = st.parity || "";
+      inp.value = st.roundTen || "";
+      inp.placeholder = "Escribe aquí...";
+
+      const sol = document.getElementById("solClass");
+      sol.innerHTML = `<strong>Clasificación:</strong> Es un número <strong>${item.parity}</strong> y redondeado a la decena más cercana es <strong>${item.roundTen}</strong>.`;
+    }
+
+    function renderBlocksUI(item, st) {
+      const steppersWrap = document.getElementById("blockSteppers");
+      steppersWrap.innerHTML = "";
+
+      const defs = [
+        { key: "um", label: "U. Millar (1.000)" },
+        { key: "c", label: "Cuadrados (100)" },
+        { key: "d", label: "Barras (10)" },
+        { key: "u", label: "Puntos (1)" }
+      ];
+
+      defs.forEach(d => {
+        const box = document.createElement("div");
+        box.className = "block-stepper";
+        const count = st.blocks[d.key] || 0;
+        box.innerHTML = `
+          <div class="stepper-info">
+            <span class="stepper-name">${d.label}</span>
+            <span class="stepper-val" id="bVal_${d.key}">${count}</span>
+          </div>
+          <div class="stepper-btns">
+            <button type="button" class="mini-btn" aria-label="Restar ${d.label}" data-b-key="${d.key}" data-b-delta="-1">−</button>
+            <button type="button" class="mini-btn" aria-label="Sumar ${d.label}" data-b-key="${d.key}" data-b-delta="1">+</button>
+          </div>
+        `;
+        steppersWrap.appendChild(box);
+      });
+
+      steppersWrap.querySelectorAll(".mini-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.bKey;
+          const delta = Number(btn.dataset.bDelta);
+          const maxCap = k === "um" ? 10 : k === "c" ? 49 : 30;
+          st.blocks[k] = Math.max(0, Math.min(maxCap, (st.blocks[k] || 0) + delta));
+          drawBlocksCanvas(item, st);
+          updateCompletionStatus();
+        });
+      });
+
+      drawBlocksCanvas(item, st);
+    }
+
+    function createBlockGroup(labelText) {
+      const grp = document.createElement("div");
+      grp.className = "block-group";
+      const lbl = document.createElement("div");
+      lbl.className = "block-group-label";
+      lbl.textContent = labelText;
+      grp.appendChild(lbl);
+      return grp;
+    }
+
+    function drawBlocksCanvas(item, st) {
+      const canvas = document.getElementById("blocksCanvas");
+      canvas.innerHTML = "";
+
+      const umCount = Math.max(0, Number(st.blocks.um) || 0);
+      const cCount = Math.max(0, Number(st.blocks.c) || 0);
+      const dCount = Math.max(0, Number(st.blocks.d) || 0);
+      const uCount = Math.max(0, Number(st.blocks.u) || 0);
+
+      const umEl = document.getElementById("bVal_um");
+      const cEl = document.getElementById("bVal_c");
+      const dEl = document.getElementById("bVal_d");
+      const uEl = document.getElementById("bVal_u");
+      if (umEl) umEl.textContent = String(umCount);
+      if (cEl) cEl.textContent = String(cCount);
+      if (dEl) dEl.textContent = String(dCount);
+      if (uEl) uEl.textContent = String(uCount);
+
+      if (umCount === 0 && cCount === 0 && dCount === 0 && uCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "canvas-empty";
+        empty.innerHTML = "Empieza en <strong>0</strong>: usa los botones <strong>+</strong> y <strong>−</strong> para ver el dibujo de millares, cuadrados, barras y puntos.";
+        canvas.appendChild(empty);
+      } else {
+        if (umCount > 0) {
+          const gUm = createBlockGroup(`U. Millar (${umCount} × 1.000 = ${umCount * 1000})`);
+          const showUm = Math.min(umCount, 10);
+          for (let i = 0; i < showUm; i++) {
+            const cube = document.createElement("div");
+            cube.className = "mb-millar";
+            cube.title = "1 unidad de millar (1.000)";
+            cube.innerHTML = "<span>UM</span><span>1.000</span>";
+            gUm.appendChild(cube);
+          }
+          canvas.appendChild(gUm);
+        }
+
+        if (cCount > 0) {
+          const gC = createBlockGroup(`Cuadrados (${cCount} × 100 = ${cCount * 100})`);
+          const showC = Math.min(cCount, 24);
+          for (let i = 0; i < showC; i++) {
+            const sq = document.createElement("div");
+            sq.className = "mb-centena";
+            sq.title = "1 centena (100)";
+            for (let cell = 0; cell < 9; cell++) {
+              sq.appendChild(document.createElement("span"));
+            }
+            gC.appendChild(sq);
+          }
+          if (cCount > 24) {
+            const more = document.createElement("span");
+            more.style.fontFamily = "'JetBrains Mono', monospace";
+            more.style.fontWeight = "700";
+            more.style.fontSize = "0.78rem";
+            more.textContent = `+${cCount - 24} más`;
+            gC.appendChild(more);
+          }
+          canvas.appendChild(gC);
+        }
+
+        if (dCount > 0) {
+          const gD = createBlockGroup(`Barras (${dCount} × 10 = ${dCount * 10})`);
+          const showD = Math.min(dCount, 24);
+          for (let i = 0; i < showD; i++) {
+            const bar = document.createElement("div");
+            bar.className = "mb-decena";
+            bar.title = "1 decena (10)";
+            gD.appendChild(bar);
+          }
+          if (dCount > 24) {
+            const more = document.createElement("span");
+            more.style.fontFamily = "'JetBrains Mono', monospace";
+            more.style.fontWeight = "700";
+            more.style.fontSize = "0.78rem";
+            more.textContent = `+${dCount - 24} más`;
+            gD.appendChild(more);
+          }
+          canvas.appendChild(gD);
+        }
+
+        if (uCount > 0) {
+          const gU = createBlockGroup(`Puntos (${uCount} × 1 = ${uCount})`);
+          const showU = Math.min(uCount, 24);
+          for (let i = 0; i < showU; i++) {
+            const dot = document.createElement("div");
+            dot.className = "mb-unidad";
+            dot.title = "1 unidad (1)";
+            gU.appendChild(dot);
+          }
+          if (uCount > 24) {
+            const more = document.createElement("span");
+            more.style.fontFamily = "'JetBrains Mono', monospace";
+            more.style.fontWeight = "700";
+            more.style.fontSize = "0.78rem";
+            more.textContent = `+${uCount - 24} más`;
+            gU.appendChild(more);
+          }
+          canvas.appendChild(gU);
+        }
+      }
+
+      const totalVal = umCount * 1000 + cCount * 100 + dCount * 10 + uCount;
+      document.getElementById("blocksTotalText").textContent = `Valor en bloques: ${totalVal}`;
+
+      const sol = document.getElementById("solBlocks");
+      sol.innerHTML = `<strong>Bloques multibase:</strong> ${item.um} U. Millar (1.000), ${item.c} cuadrados (100), ${item.d} barras (10) y ${item.u} puntos (1) = <strong>${item.number}</strong>.`;
+    }
+
+    function checkDecomp() {
+      const item = currentRoundItems[currentIdx];
+      let allOk = true;
+      document.querySelectorAll("[data-decomp-key]").forEach(inp => {
+        const k = inp.dataset.decompKey;
+        const expected = k === "um" ? item.um * 1000 : k === "c" ? item.c * 100 : k === "d" ? item.d * 10 : item.u;
+        const val = Number(inp.value);
+        const ok = inp.value.trim() !== "" && val === expected;
+        inp.classList.remove("is-correct", "is-wrong");
+        inp.classList.add(ok ? "is-correct" : "is-wrong");
+        if (!ok) allOk = false;
+      });
+      setFeedback("fbDecomp", allOk, allOk ? "¡Genial! Bien descompuesto" : "Revisa los valores en rojo");
+      updateCompletionStatus();
+    }
+
+    function checkEnv() {
+      const item = currentRoundItems[currentIdx];
+      let allOk = true;
+      document.querySelectorAll("[data-env-key]").forEach(inp => {
+        const k = inp.dataset.envKey;
+        const expected = item[k];
+        const val = Number(inp.value);
+        const ok = inp.value.trim() !== "" && val === expected;
+        inp.classList.remove("is-correct", "is-wrong");
+        inp.classList.add(ok ? "is-correct" : "is-wrong");
+        if (!ok) allOk = false;
+      });
+      setFeedback("fbEnv", allOk, allOk ? "¡Cálculo navideño perfecto!" : "Revisa las casillas marcadas");
+      updateCompletionStatus();
+    }
+
+    function checkClass() {
+      const item = currentRoundItems[currentIdx];
+      const sel = document.getElementById("paritySelect");
+      const inp = document.getElementById("roundTenInput");
+      const okParity = sel.value === item.parity;
+      const okRound = inp.value.trim() !== "" && Number(inp.value) === item.roundTen;
+
+      sel.classList.remove("is-correct", "is-wrong");
+      sel.classList.add(okParity ? "is-correct" : "is-wrong");
+
+      inp.classList.remove("is-correct", "is-wrong");
+      inp.classList.add(okRound ? "is-correct" : "is-wrong");
+
+      const allOk = okParity && okRound;
+      setFeedback("fbClass", allOk, allOk ? "¡Muy bien clasificado!" : "Comprueba par/impar o el redondeo");
+      updateCompletionStatus();
+    }
+
+    function checkBlocks() {
+      const item = currentRoundItems[currentIdx];
+      const st = userState[currentIdx];
+      const totalVal = (st.blocks.um || 0) * 1000 + (st.blocks.c || 0) * 100 + (st.blocks.d || 0) * 10 + (st.blocks.u || 0);
+      const ok = totalVal === item.number;
+      setFeedback("fbBlocks", ok, ok ? `¡Exacto! Formaste ${item.number}` : `Llevas ${totalVal}; necesitas ${item.number}`);
+      updateCompletionStatus();
+    }
+
+    function updateCompletionStatus() {
+      const item = currentRoundItems[currentIdx];
+      const st = userState[currentIdx];
+
+      const decompOk = Array.from(document.querySelectorAll("[data-decomp-key]")).every(inp => {
+        const k = inp.dataset.decompKey;
+        const expected = k === "um" ? item.um * 1000 : k === "c" ? item.c * 100 : k === "d" ? item.d * 10 : item.u;
+        return inp.value.trim() !== "" && Number(inp.value) === expected;
+      });
+
+      const envOk = Array.from(document.querySelectorAll("[data-env-key]")).every(inp => {
+        const k = inp.dataset.envKey;
+        return inp.value.trim() !== "" && Number(inp.value) === item[k];
+      });
+
+      const classOk =
+        document.getElementById("paritySelect").value === item.parity &&
+        document.getElementById("roundTenInput").value.trim() !== "" &&
+        Number(document.getElementById("roundTenInput").value) === item.roundTen;
+
+      const blocksVal = (st.blocks.um || 0) * 1000 + (st.blocks.c || 0) * 100 + (st.blocks.d || 0) * 10 + (st.blocks.u || 0);
+      const blocksOk = blocksVal === item.number;
+
+      st.completed = decompOk && envOk && classOk && blocksOk;
+      renderDayPills();
+      updateScoreSummary();
+    }
+
+    function updateScoreSummary() {
+      const count = userState.filter(s => s.completed).length;
+      document.getElementById("scoreSummary").textContent = `⭐ Tarjetas completadas: ${count} / ${ROUND_SIZE}`;
+    }
+
+    function applySolutionsVisibility() {
+      document.querySelectorAll(".solution-box").forEach(box => {
+        box.classList.toggle("visible", showSolutionsGlobal);
+      });
+      const btn = document.getElementById("toggleSolutionsBtn");
+      btn.textContent = showSolutionsGlobal ? "🙈 Ocultar soluciones" : "👁️ Ver soluciones";
+      btn.classList.toggle("btn-active-toggle", showSolutionsGlobal);
+    }
+
+    function renderAll() {
+      const item = currentRoundItems[currentIdx];
+      const st = userState[currentIdx];
+      if (!item || !st) return;
+
+      document.getElementById("dayIndicator").textContent = `Número ${item.id} de ${ROUND_SIZE}`;
+      document.getElementById("spotlightNumber").textContent = item.number;
+      document.getElementById("spotlightTitle").textContent = `🎄 ${item.title}`;
+      document.getElementById("spotlightCtx").textContent = item.ctx;
+      document.getElementById("spotlightPlace").textContent = item.placeLabels;
+
+      clearFeedbackClasses();
+      renderDecompCard(item, st);
+      renderEnvCard(item, st);
+      renderClassCard(item, st);
+      renderBlocksUI(item, st);
+      renderDayPills();
+      updateScoreSummary();
+      applySolutionsVisibility();
+    }
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      saveCurrentInputsToState();
+      currentIdx = (currentIdx - 1 + ROUND_SIZE) % ROUND_SIZE;
+      renderAll();
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      saveCurrentInputsToState();
+      currentIdx = (currentIdx + 1) % ROUND_SIZE;
+      renderAll();
+    });
+
+    document.getElementById("newRoundBtn").addEventListener("click", () => {
+      generateNewRound(true);
+    });
+
+    document.getElementById("checkDecompBtn").addEventListener("click", checkDecomp);
+    document.getElementById("checkEnvBtn").addEventListener("click", checkEnv);
+    document.getElementById("checkClassBtn").addEventListener("click", checkClass);
+    document.getElementById("checkBlocksBtn").addEventListener("click", checkBlocks);
+
+    document.getElementById("checkAllBtn").addEventListener("click", () => {
+      checkDecomp();
+      checkEnv();
+      checkClass();
+      checkBlocks();
+    });
+
+    document.getElementById("toggleSolutionsBtn").addEventListener("click", () => {
+      showSolutionsGlobal = !showSolutionsGlobal;
+      applySolutionsVisibility();
+    });
+
+    document.getElementById("clearCardBtn").addEventListener("click", () => {
+      userState[currentIdx] = {
+        decomp: {},
+        env: {},
+        parity: "",
+        roundTen: "",
+        blocks: { um: 0, c: 0, d: 0, u: 0 },
+        completed: false
+      };
+      renderAll();
+      showBanner("Tarjeta limpiada. Las casillas están vacías y los bloques en 0.");
+    });
+
+    document.getElementById("resetBlocksBtn").addEventListener("click", () => {
+      const item = currentRoundItems[currentIdx];
+      const st = userState[currentIdx];
+      st.blocks = { um: 0, c: 0, d: 0, u: 0 };
+      drawBlocksCanvas(item, st);
+      updateCompletionStatus();
+    });
+
+    const autoBuildBtn = document.getElementById("autoBuildBlocksBtn");
+    if (autoBuildBtn) {
+      autoBuildBtn.addEventListener("click", () => {
+        const item = currentRoundItems[currentIdx];
+        const st = userState[currentIdx];
+        st.blocks = {
+          um: item.um,
+          c: item.c,
+          d: item.d,
+          u: item.u
+        };
+        drawBlocksCanvas(item, st);
+        checkBlocks();
+      });
+    }
+
+    document.getElementById("copyHtmlBtn").addEventListener("click", () => {
+      try {
+        const htmlDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const tempArea = document.createElement("textarea");
+        tempArea.value = htmlDoc;
+        tempArea.setAttribute("readonly", "");
+        tempArea.style.position = "absolute";
+        tempArea.style.left = "-9999px";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        if (copied) {
+          showBanner("¡Código HTML copiado al portapapeles! Ya puedes pegarlo donde quieras.");
+        } else {
+          showBanner("No se pudo copiar automáticamente; selecciona el código desde el editor.");
+        }
+      } catch (err) {
+        showBanner("No se pudo copiar automáticamente; selecciona el código desde el editor.");
+      }
+    });
+
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      try {
+        const htmlDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "numero-del-dia-navidad-3-primaria.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBanner("Archivo 'numero-del-dia-navidad-3-primaria.html' descargado correctamente.");
+      } catch (err) {
+        showBanner("No se pudo iniciar la descarga directa; puedes usar el botón 'Copiar código HTML'.");
+      }
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    generateNewRound(false);
+  </script>
+</body>
+</html>
